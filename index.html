@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally — catat pengeluaran dari email bank</title>
+<meta name="description" content="Tally mencatat pengeluaran non-tunai otomatis dari email notifikasi bank di Gmail kamu.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<div class="wrap">
+<header class="top"><a class="brand" href="./"><svg  viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#C8F560"/><g stroke="#14170A" stroke-width="7.5" stroke-linecap="round" fill="none"><path d="M29 25V75"/><path d="M43 25V75"/><path d="M57 25V75"/><path d="M71 25V75"/><path d="M17 66L83 34"/></g></svg>Tally</a>
+<nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="privacy.html">Kebijakan privasi</a></nav></header>
+<main id="isi" tabindex="-1">
+<section class="hero">
+<svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Logo Tally"><rect width="100" height="100" rx="28" fill="#C8F560"/><g stroke="#14170A" stroke-width="7.5" stroke-linecap="round" fill="none"><path class="s" style="--i:0" pathLength="1" d="M29 25V75"/><path class="s" style="--i:1" pathLength="1" d="M43 25V75"/><path class="s" style="--i:2" pathLength="1" d="M57 25V75"/><path class="s" style="--i:3" pathLength="1" d="M71 25V75"/><path class="s" style="--i:4" pathLength="1" d="M17 66L83 34"/></g></svg>
+<h1>Pengeluaran tercatat sendiri.</h1>
+<p class="lead">Tally membaca email notifikasi bank di Gmail kamu, lalu mencatat pengeluaran non-tunai tanpa kamu mengetik satu per satu.</p>
+<p class="status"><i aria-hidden="true"></i>Aplikasi pribadi untuk Android, belum diverifikasi Google.</p>
+</section>
+<section aria-labelledby="cara">
+<h2 id="cara">Cara kerja</h2>
+<ol class="steps panel">
+<li><span><strong>Masuk dengan Google</strong>Pakai akun Gmail yang menerima email dari bank.</span></li>
+<li><span><strong>Izinkan baca Gmail</strong>Izinnya hanya baca (read-only). Tally tidak bisa mengirim, mengubah, atau menghapus email.</span></li>
+<li><span><strong>Email bank dibaca di HP kamu</strong>Hanya email dari alamat resmi bank yang dicari, lalu diurai di perangkat.</span></li>
+<li><span><strong>Pengeluaran tercatat</strong>Nominal, penerima, waktu, dan kategori muncul otomatis. Email yang gagal dibaca masuk antrean “Perlu dicek”.</span></li>
+</ol>
+</section>
+<section aria-labelledby="bank">
+<h2 id="bank">Bank yang didukung</h2>
+<div class="banks">
+<div class="bank b-mandiri">Livin’ by Mandiri<small>Bank Mandiri</small></div>
+<div class="bank b-bni">wondr by BNI<small>Bank Negara Indonesia</small></div>
+<div class="bank b-blu">blu by BCA Digital<small>BCA Digital</small></div>
+</div>
+<p class="note" style="margin-top:.9rem">Nama dan warna di atas hanya penanda; Tally tidak berafiliasi dengan bank mana pun. Bank lain belum didukung.</p>
+</section>
+<section aria-labelledby="priv">
+<h2 id="priv">Data kamu</h2>
+<p>Isi email tidak dikirim ke server dan tidak disimpan. Yang tersimpan hanya hasil urai (nominal, penerima, waktu, kategori), dan hanya kamu yang bisa melihatnya. Detail lengkap ada di <a href="privacy.html">kebijakan privasi</a>.</p>
+</section>
+</main>
+<footer><p>Tally adalah aplikasi pribadi, belum diverifikasi Google. Tidak ada iklan, pelacak, atau cookie di situs ini.</p>
+<p><a href="privacy.html">Kebijakan privasi</a> · Kontak: <a href="mailto:{{EMAIL_KONTAK}}">{{EMAIL_KONTAK}}</a></p></footer>
+</div>
+</body>
+</html>

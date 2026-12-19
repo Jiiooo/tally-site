@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan privasi — Tally</title>
+<meta name="description" content="Kebijakan privasi aplikasi Tally: data apa yang diakses, disimpan, dan bagaimana mencabut akses.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<div class="wrap">
+<header class="top"><a class="brand" href="./"><svg  viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#C8F560"/><g stroke="#14170A" stroke-width="7.5" stroke-linecap="round" fill="none"><path d="M29 25V75"/><path d="M43 25V75"/><path d="M57 25V75"/><path d="M71 25V75"/><path d="M17 66L83 34"/></g></svg>Tally</a>
+<nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="privacy.html">Kebijakan privasi</a></nav></header>
+<main id="isi" tabindex="-1">
+<h1 style="max-width:none;font-size:clamp(1.9rem,7vw,2.6rem)">Kebijakan privasi Tally</h1>
+<p class="meta">Berlaku sejak 19 Desember 2026 · <a href="#english">English summary</a></p>
+<p>Tally adalah aplikasi Android pribadi yang mencatat pengeluaran dari email notifikasi bank di Gmail. Halaman ini menjelaskan data apa yang dipakai dan ke mana perginya.</p>
+
+<h2>Data Google yang diakses</h2>
+<ul>
+<li><strong>Profil dasar:</strong> nama dan alamat email akun Google, untuk masuk ke aplikasi.</li>
+<li><strong>Gmail, hanya baca</strong> (<code>gmail.readonly</code>): Tally mencari email dari alamat pengirim bank yang didukung (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital) dan membacanya. Email dari pengirim lain tidak dicari.</li>
+<li>Email dibaca dan diurai <strong>di perangkat kamu</strong>. Token akses Gmail hanya ada di memori perangkat; tidak dikirim atau disimpan di server kami. Tally tidak bisa mengirim, mengubah, atau menghapus email.</li>
+</ul>
+
+<h2>Data yang disimpan</h2>
+<p>Hasil urai disimpan di database Supabase. Isi email lengkap <strong>tidak</strong> disimpan, begitu pula nomor rekening tujuan.</p>
+<table>
+<tr><th>Transaksi</th><td>nominal, biaya, jenis (QRIS, transfer, dan sebagainya), nama penerima atau merchant, waktu, bank, nomor referensi, nominal mata uang asing (bila ada), kategori, catatan yang kamu ketik sendiri, dan ID pesan Gmail (agar email yang sama tidak tercatat dua kali)</td></tr>
+<tr><th>Email yang gagal dibaca</th><td>hanya alamat pengirim, subjek, dan waktu terima email itu, agar muncul di “Perlu dicek”</td></tr>
+<tr><th>Pengaturan</th><td>kategori, aturan kategori yang kamu buat, dan waktu sinkronisasi terakhir</td></tr>
+<tr><th>Akun</th><td>identitas masuk (nama dan email dari Google) yang dikelola Supabase Auth</td></tr>
+</table>
+<p>Data disimpan sampai kamu meminta penghapusan atau menghapusnya sendiri.</p>
+
+<h2>Keamanan</h2>
+<ul>
+<li>Koneksi aplikasi ke server memakai HTTPS (terenkripsi).</li>
+<li>Row Level Security di database: setiap pengguna hanya bisa membaca dan mengubah datanya sendiri.</li>
+</ul>
+
+<h2>Penggunaan dan berbagi data</h2>
+<ul>
+<li>Data tidak dijual dan tidak dibagikan ke pihak lain.</li>
+<li>Data tidak dipakai untuk iklan, profiling, atau melatih model AI.</li>
+<li>Satu-satunya pihak ketiga yang memproses data adalah penyedia layanan teknis: Google (login dan Gmail) dan Supabase (database dan autentikasi).</li>
+<li>Aplikasi dan situs ini tidak memakai pelacak atau analitik.</li>
+</ul>
+
+<h2>Kepatuhan kebijakan Google</h2>
+<p>Penggunaan dan transfer informasi yang diterima dari Google API oleh Tally ke aplikasi lain akan mematuhi <a href="https://developers.google.com/terms/api-services-user-data-policy">Kebijakan Data Pengguna Layanan Google API</a>, termasuk persyaratan Penggunaan Terbatas (Limited Use).</p>
+<p lang="en">Tally’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Mencabut akses dan menghapus data</h2>
+<ul>
+<li><strong>Cabut akses Gmail:</strong> buka <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, pilih Tally, lalu “Hapus akses”.</li>
+<li><strong>Hapus catatan manual:</strong> catatan yang kamu ketik sendiri bisa dihapus di aplikasi. Transaksi dari email bank tidak bisa dihapus di aplikasi.</li>
+<li><strong>Hapus semua data dan akun:</strong> kirim permintaan ke <a href="mailto:{{EMAIL_KONTAK}}">{{EMAIL_KONTAK}}</a> dari alamat email akun Tally kamu. Keluar dari aplikasi tidak menghapus data di server.</li>
+</ul>
+
+<h2>Kontak dan perubahan</h2>
+<p>Pertanyaan atau permintaan: <a href="mailto:{{EMAIL_KONTAK}}">{{EMAIL_KONTAK}}</a>. Bila kebijakan ini berubah, tanggal berlaku di atas diperbarui.</p>
+
+<hr>
+<section id="english" lang="en">
+<h2>English summary</h2>
+<p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital), and parses them on your device. Your Gmail access token stays in device memory.</p>
+<p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank, category, reference number and the Gmail message ID (to prevent duplicates). Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
+<p>Data is not sold, shared, used for advertising, or used to train AI. Tally’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To delete your data, email <a href="mailto:{{EMAIL_KONTAK}}">{{EMAIL_KONTAK}}</a>. Effective December 19, 2026.</p>
+</section>
+</main>
+<footer><p>Tally adalah aplikasi pribadi, belum diverifikasi Google. Tidak ada iklan, pelacak, atau cookie di situs ini.</p>
+<p><a href="privacy.html">Kebijakan privasi</a> · Kontak: <a href="mailto:{{EMAIL_KONTAK}}">{{EMAIL_KONTAK}}</a></p></footer>
+</div>
+</body>
+</html>
