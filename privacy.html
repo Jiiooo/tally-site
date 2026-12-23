@@ -16,7 +16,7 @@
 <nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="privacy.html">Kebijakan privasi</a></nav></header>
 <main id="isi" tabindex="-1">
 <h1 style="max-width:none;font-size:clamp(1.9rem,7vw,2.6rem)">Kebijakan privasi Tally</h1>
-<p class="meta">Berlaku sejak 19 Desember 2026 · <a href="#english">English summary</a></p>
+<p class="meta">Berlaku sejak 23 Desember 2026 · <a href="#english">English summary</a></p>
 <p>Tally adalah aplikasi Android pribadi yang mencatat pengeluaran dari email notifikasi bank di Gmail. Halaman ini menjelaskan data apa yang dipakai dan ke mana perginya.</p>
 
 <h2>Data Google yang diakses</h2>
@@ -24,14 +24,23 @@
 <li><strong>Profil dasar:</strong> nama dan alamat email akun Google, untuk masuk ke aplikasi.</li>
 <li><strong>Gmail, hanya baca</strong> (<code>gmail.readonly</code>): Tally mencari email dari alamat pengirim bank yang didukung (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital) dan membacanya. Email dari pengirim lain tidak dicari.</li>
 <li>Email dibaca dan diurai <strong>di perangkat kamu</strong>. Token akses Gmail hanya ada di memori perangkat; tidak dikirim atau disimpan di server kami. Tally tidak bisa mengirim, mengubah, atau menghapus email.</li>
+<li><strong>Kapan email dibaca:</strong> saat kamu membuka Tally atau mengetuk Sinkronkan. Bila kamu menyalakan “Sinkron otomatis” (bawaannya mati), Tally juga membacanya kira-kira tiap jam <strong>saat aplikasi ditutup</strong>, dengan cara yang sama. Mematikan sakelarnya atau keluar dari akun menghentikannya.</li>
+</ul>
+
+<h2>Kamera, foto, mikrofon, dan notifikasi</h2>
+<p>Semuanya hanya dipakai bila kamu memakai fiturnya, dan izinnya baru diminta saat itu.</p>
+<ul>
+<li><strong>Foto Struk:</strong> foto dibaca di perangkat dan tidak dikirim atau disimpan di server kami. Salinan sementaranya dihapus setelah dibaca. Yang disimpan hanya hasil yang kamu setujui, termasuk rincian barang di catatan transaksi.</li>
+<li><strong>Catat Suara:</strong> Tally meminta pengenal suara di HP bekerja secara offline. Tally tidak merekam, menyimpan, atau mengirim suaramu. Pengenal suaranya milik HP (biasanya dari Google) dan mengikuti kebijakan penyedianya.</li>
+<li><strong>Notifikasi:</strong> dibuat di perangkat, bukan dikirim dari server. Isinya bisa memuat nominal, nama merchant, dan status anggaran. Di layar kunci, isi itu disembunyikan bila HP kamu diatur menyembunyikan konten sensitif.</li>
 </ul>
 
 <h2>Data yang disimpan</h2>
 <p>Hasil urai disimpan di database Supabase. Isi email lengkap <strong>tidak</strong> disimpan, begitu pula nomor rekening tujuan.</p>
 <table>
-<tr><th>Transaksi</th><td>nominal, biaya, jenis (QRIS, transfer, dan sebagainya), nama penerima atau merchant, waktu, bank, nomor referensi, nominal mata uang asing (bila ada), kategori, catatan yang kamu ketik sendiri, dan ID pesan Gmail (agar email yang sama tidak tercatat dua kali)</td></tr>
+<tr><th>Transaksi</th><td>nominal, biaya, jenis (QRIS, transfer, dan sebagainya), nama penerima atau merchant, waktu, bank atau dompet digital, nomor referensi, nominal mata uang asing (bila ada), kategori, catatan (yang kamu ketik, atau rincian barang dari struk), dan ID pesan Gmail (agar email yang sama tidak tercatat dua kali)</td></tr>
 <tr><th>Email yang gagal dibaca</th><td>hanya alamat pengirim, subjek, dan waktu terima email itu, agar muncul di “Perlu dicek”</td></tr>
-<tr><th>Pengaturan</th><td>kategori, aturan kategori yang kamu buat, dan waktu sinkronisasi terakhir</td></tr>
+<tr><th>Pengaturan</th><td>kategori, aturan kategori yang kamu buat, batas anggaran per kategori, dan waktu sinkronisasi terakhir</td></tr>
 <tr><th>Akun</th><td>identitas masuk (nama dan email dari Google) yang dikelola Supabase Auth</td></tr>
 </table>
 <p>Data disimpan sampai kamu meminta penghapusan atau menghapusnya sendiri.</p>
@@ -46,8 +55,8 @@
 <ul>
 <li>Data tidak dijual dan tidak dibagikan ke pihak lain.</li>
 <li>Data tidak dipakai untuk iklan, profiling, atau melatih model AI.</li>
-<li>Satu-satunya pihak ketiga yang memproses data adalah penyedia layanan teknis: Google (login dan Gmail) dan Supabase (database dan autentikasi).</li>
-<li>Aplikasi dan situs ini tidak memakai pelacak atau analitik.</li>
+<li>Satu-satunya pihak ketiga yang memproses data adalah penyedia layanan teknis: Google (login, Gmail, dan pustaka pembaca teks struk) dan Supabase (database dan autentikasi).</li>
+<li>Kami tidak memasang pelacak atau analitik di aplikasi dan situs ini. Pustaka pembaca teks struk, <a href="https://developers.google.com/ml-kit/terms">Google ML Kit</a>, dapat mengirim data teknis ke Google, misalnya jenis perangkat dan kinerja pustaka. Foto dan teks struknya tidak ikut dikirim.</li>
 </ul>
 
 <h2>Kepatuhan kebijakan Google</h2>
@@ -67,10 +76,11 @@
 <hr>
 <section id="english" lang="en">
 <h2>English summary</h2>
-<p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital), and parses them on your device. Your Gmail access token stays in device memory.</p>
-<p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank, category, reference number and the Gmail message ID (to prevent duplicates). Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
+<p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital), and parses them on your device. Your Gmail access token stays in device memory. Email is read when you open the app or tap sync. If you turn on automatic sync (off by default), it is also read about once an hour while the app is closed; turning it off or signing out stops it.</p>
+<p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank or e-wallet, category, notes, reference number, your monthly budget limits and the Gmail message ID (to prevent duplicates). Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
+<p>Receipt photos are read on your device and are not uploaded; temporary copies are deleted. For voice entry, Tally asks your phone’s speech recogniser to work offline and does not record, keep or send audio itself. Notifications are created on your device. The Google ML Kit library used to read receipts may send technical usage data to Google, but not the photo or its text.</p>
 <p>Data is not sold, shared, used for advertising, or used to train AI. Tally’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To delete your data, open an issue at <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a> saying “delete my data” (issues are public, so do not include personal details). Effective December 19, 2026.</p>
+<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. To delete your data, open an issue at <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a> saying “delete my data” (issues are public, so do not include personal details). Effective December 23, 2026.</p>
 </section>
 </main>
 <footer><p>Tally adalah aplikasi pribadi, belum diverifikasi Google. Tidak ada iklan, pelacak, atau cookie di situs ini.</p>
