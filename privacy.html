@@ -16,7 +16,7 @@
 <nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="privacy.html">Kebijakan privasi</a></nav></header>
 <main id="isi" tabindex="-1">
 <h1 style="max-width:none;font-size:clamp(1.9rem,7vw,2.6rem)">Kebijakan privasi Tally</h1>
-<p class="meta">Berlaku sejak 23 Desember 2026 · <a href="#english">English summary</a></p>
+<p class="meta">Berlaku sejak 24 Desember 2026 · <a href="#english">English summary</a></p>
 <p>Tally adalah aplikasi Android pribadi yang mencatat pengeluaran dari email notifikasi bank di Gmail. Halaman ini menjelaskan data apa yang dipakai dan ke mana perginya.</p>
 
 <h2>Data Google yang diakses</h2>
@@ -32,7 +32,7 @@
 <ul>
 <li><strong>Foto Struk:</strong> foto dibaca di perangkat dan tidak dikirim atau disimpan di server kami. Salinan sementaranya dihapus setelah dibaca. Yang disimpan hanya hasil yang kamu setujui, termasuk rincian barang di catatan transaksi.</li>
 <li><strong>Catat Suara:</strong> Tally meminta pengenal suara di HP bekerja secara offline. Tally tidak merekam, menyimpan, atau mengirim suaramu. Pengenal suaranya milik HP (biasanya dari Google) dan mengikuti kebijakan penyedianya.</li>
-<li><strong>Notifikasi:</strong> dibuat di perangkat, bukan dikirim dari server. Isinya bisa memuat nominal, nama merchant, dan status anggaran. Di layar kunci, isi itu disembunyikan bila HP kamu diatur menyembunyikan konten sensitif.</li>
+<li><strong>Notifikasi:</strong> dibuat di perangkat, bukan dikirim dari server. Isinya bisa memuat nominal, nama merchant, status anggaran, serta nama, perkiraan nominal, dan tanggal tagihan yang akan jatuh tempo. Di layar kunci, isi itu disembunyikan bila HP kamu diatur menyembunyikan konten sensitif.</li>
 </ul>
 
 <h2>Data yang disimpan</h2>
@@ -41,6 +41,7 @@
 <tr><th>Transaksi</th><td>nominal, biaya, jenis (QRIS, transfer, dan sebagainya), nama penerima atau merchant, waktu, bank atau dompet digital, nomor referensi, nominal mata uang asing (bila ada), kategori, catatan (yang kamu ketik, atau rincian barang dari struk), dan ID pesan Gmail (agar email yang sama tidak tercatat dua kali)</td></tr>
 <tr><th>Email yang gagal dibaca</th><td>hanya alamat pengirim, subjek, dan waktu terima email itu, agar muncul di “Perlu dicek”</td></tr>
 <tr><th>Pengaturan</th><td>kategori, aturan kategori yang kamu buat, batas anggaran per kategori, dan waktu sinkronisasi terakhir</td></tr>
+<tr><th>Tagihan rutin</th><td>nama tagihan, nama merchant untuk mengenali pembayarannya, nominal dan tanggal yang kamu isi, dan tanggal terakhir kamu menandainya sudah dibayar. Saran tagihan dihitung di perangkat dan baru disimpan setelah kamu jawab. Saran yang kamu tolak dan tagihan hasil saran yang kamu hapus tetap dicatat, supaya tidak ditawarkan lagi</td></tr>
 <tr><th>Akun</th><td>identitas masuk (nama dan email dari Google) yang dikelola Supabase Auth</td></tr>
 </table>
 <p>Data disimpan sampai kamu menghapusnya sendiri atau meminta penghapusan.</p>
@@ -66,9 +67,10 @@
 <h2>Ekspor, mencabut akses, dan menghapus data</h2>
 <ul>
 <li><strong>Ekspor data:</strong> kamu bisa menyimpan transaksimu sebagai file CSV dari Pengaturan. File hanya disimpan di tempat yang kamu pilih, dan Tally tidak mengirimkannya ke mana pun.</li>
-<li><strong>Hapus akun:</strong> kamu bisa menghapus akunmu sendiri dari Pengaturan. Akun, transaksi, kategori, aturan, dan anggaranmu dihapus dari database dan tidak bisa dikembalikan. Izin Google untuk Tally ikut dicabut. Email bank di Gmail tidak disentuh.</li>
+<li><strong>Impor data:</strong> kamu bisa memasukkan lagi transaksi dari file CSV hasil ekspor Tally. Tally hanya membuka file yang kamu pilih dan membacanya di perangkat. Yang disimpan ke akunmu hanya transaksi dan kategori yang belum ada, setelah kamu setujui; file-nya sendiri tidak dikirim atau disimpan.</li>
+<li><strong>Hapus akun:</strong> kamu bisa menghapus akunmu sendiri dari Pengaturan. Akun, transaksi, kategori, aturan, anggaran, dan tagihanmu dihapus dari database dan tidak bisa dikembalikan. Izin Google untuk Tally ikut dicabut. Email bank di Gmail tidak disentuh.</li>
 <li><strong>Cabut akses Gmail:</strong> buka <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, pilih Tally, lalu “Hapus akses”.</li>
-<li><strong>Hapus catatan manual:</strong> catatan yang kamu ketik sendiri bisa dihapus di aplikasi. Transaksi dari email bank tidak bisa dihapus satu per satu; semuanya terhapus bila akunmu dihapus.</li>
+<li><strong>Hapus catatan manual:</strong> catatan yang kamu ketik sendiri dan transaksi hasil impor bisa dihapus di aplikasi. Transaksi dari email bank tidak bisa dihapus satu per satu; semuanya terhapus bila akunmu dihapus.</li>
 <li><strong>Tidak bisa membuka aplikasinya?</strong> Minta penghapusan lewat <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues Tally</a>: tulis “minta hapus data” saja. Issue di sana bisa dibaca publik, jadi <strong>jangan tulis email, nama lengkap, atau data pribadi lain</strong>; pemilik aplikasi akan menghubungi kamu untuk memastikan akunnya. Keluar dari aplikasi tidak menghapus data di server.</li>
 </ul>
 
@@ -79,10 +81,10 @@
 <section id="english" lang="en">
 <h2>English summary</h2>
 <p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital), and parses them on your device. Your Gmail access token stays in device memory. Email is read when you open the app or tap sync. If you turn on automatic sync (off by default), it is also read about once an hour while the app is closed; turning it off or signing out stops it.</p>
-<p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank or e-wallet, category, notes, reference number, your monthly budget limits and the Gmail message ID (to prevent duplicates). Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
-<p>Receipt photos are read on your device and are not uploaded; temporary copies are deleted. For voice entry, Tally asks your phone’s speech recogniser to work offline and does not record, keep or send audio itself. Notifications are created on your device. The Google ML Kit library used to read receipts may send technical usage data to Google, but not the photo or its text.</p>
+<p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank or e-wallet, category, notes, reference number, your monthly budget limits, your recurring bills (name, merchant name, amount, day and the date you last marked them paid) and the Gmail message ID (to prevent duplicates). Bill suggestions are worked out on your device and stored only after you answer them; declined or deleted suggestions are remembered so they are not offered again. Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
+<p>Receipt photos are read on your device and are not uploaded; temporary copies are deleted. For voice entry, Tally asks your phone’s speech recogniser to work offline and does not record, keep or send audio itself. Notifications are created on your device and can include upcoming bills. The Google ML Kit library used to read receipts may send technical usage data to Google, but not the photo or its text.</p>
 <p>Data is not sold, shared, used for advertising, or used to train AI. Tally’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. You can export your transactions as a CSV file, saved only where you choose, and delete your account in Settings. Deleting it permanently removes your account, transactions, categories, rules and budgets from the database and revokes Tally’s Google access; your emails are not touched. If you cannot open the app, open an issue at <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a> saying “delete my data” (issues are public, so do not include personal details). Effective December 23, 2026.</p>
+<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. You can export your transactions as a CSV file, saved only where you choose, import such a file again (it is read on your device; only the transactions and categories you approve are stored, not the file), and delete your account in Settings. Deleting it permanently removes your account, transactions, categories, rules, budgets and bills from the database and revokes Tally’s Google access; your emails are not touched. If you cannot open the app, open an issue at <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a> saying “delete my data” (issues are public, so do not include personal details). Effective December 24, 2026.</p>
 </section>
 </main>
 <footer><p>Tally adalah aplikasi pribadi, belum diverifikasi Google. Tidak ada iklan, pelacak, atau cookie di situs ini.</p>
