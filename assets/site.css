@@ -414,7 +414,7 @@ footer.closing .close__limits > h3 { font: 700 22px/1.3 var(--font-display); }
 @media (min-width: 900px) and (max-height: 800px) { .bars { height: 56px; } main > section.hero { padding-block: calc(var(--nav) + 20px) 24px; } }
 .inbox { align-content: start; }
 /* desktop: the phone starts a little lower so the lime edge cuts it on purpose; the budget month fits one screen */
-@media (min-width: 1100px) { .home .hero-visual { padding-top: 6vh; } }
+
 .line__act .btn { flex: 0 0 auto; width: 220px; }
 @media (min-width: 1024px) {
   #atur .section-head { margin-bottom: 16px; }
@@ -456,4 +456,15 @@ footer.closing .close__limits > h3 { font: 700 22px/1.3 var(--font-display); }
   .home .hero-words { grid-column: 1 / 8; padding: 0 0 6vh; }
   .home .hero-visual { grid-column: 8 / 13; }
   .home .hero-visual .phone { margin-left: 0; }
+}
+/* headline level with the phone's top; the sentence and button sit low, so the lime stays filled */
+@media (min-width: 1100px) {
+  .home .hero-words { justify-content: flex-start; padding: 0 0 9vh; }
+  .home .hero-words .hero__lead { margin-top: auto; }
+}
+/* on a phone the store is a two by two, so the data picture stays short */
+@media (max-width: 639px) {
+  .store ul { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, 56px); column-gap: 8px; }
+  .border { min-height: 140px; }
+  #data .device { padding-block: 16px; }
 }
