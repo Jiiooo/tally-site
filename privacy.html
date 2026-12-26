@@ -13,10 +13,10 @@
 <a class="skip" href="#isi">Lewati ke isi</a>
 <div class="wrap">
 <header class="top"><a class="brand" href="./"><svg  viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#C8F560"/><g stroke="#14170A" stroke-width="7.5" stroke-linecap="round" fill="none"><path d="M29 25V75"/><path d="M43 25V75"/><path d="M57 25V75"/><path d="M71 25V75"/><path d="M17 66L83 34"/></g></svg>Tally</a>
-<nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="privacy.html">Kebijakan privasi</a></nav></header>
+<nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="unduh.html">Unduh</a> <a href="privacy.html">Privasi</a></nav></header>
 <main id="isi" tabindex="-1">
 <h1 style="max-width:none;font-size:clamp(1.9rem,7vw,2.6rem)">Kebijakan privasi Tally</h1>
-<p class="meta">Berlaku sejak 24 Desember 2026 · <a href="#english">English summary</a></p>
+<p class="meta">Berlaku sejak 26 Desember 2026 · <a href="#english">English summary</a></p>
 <p>Tally adalah aplikasi Android pribadi yang mencatat pengeluaran dari email notifikasi bank di Gmail. Halaman ini menjelaskan data apa yang dipakai dan ke mana perginya.</p>
 
 <h2>Data Google yang diakses</h2>
@@ -58,6 +58,7 @@
 <li>Data tidak dipakai untuk iklan, profiling, atau melatih model AI.</li>
 <li>Satu-satunya pihak ketiga yang memproses data adalah penyedia layanan teknis: Google (login, Gmail, dan pustaka pembaca teks struk) dan Supabase (database dan autentikasi).</li>
 <li>Kami tidak memasang pelacak atau analitik di aplikasi dan situs ini. Pustaka pembaca teks struk, <a href="https://developers.google.com/ml-kit/terms">Google ML Kit</a>, dapat mengirim data teknis ke Google, misalnya jenis perangkat dan kinerja pustaka. Foto dan teks struknya tidak ikut dikirim.</li>
+<li><strong>Periksa versi baru:</strong> paling sering sekali sehari, dan saat kamu menekan “Periksa versi baru”, aplikasi membuka satu file kecil di situs ini untuk melihat nomor versi terbaru. Tidak ada data akun atau transaksi yang dikirim. Situs ini dihosting GitHub, yang seperti situs lain bisa mencatat alamat IP.</li>
 </ul>
 
 <h2>Kepatuhan kebijakan Google</h2>
@@ -82,9 +83,9 @@
 <h2>English summary</h2>
 <p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital), and parses them on your device. Your Gmail access token stays in device memory. Email is read when you open the app or tap sync. If you turn on automatic sync (off by default), it is also read about once an hour while the app is closed; turning it off or signing out stops it.</p>
 <p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank or e-wallet, category, notes, reference number, your monthly budget limits, your recurring bills (name, merchant name, amount, day and the date you last marked them paid) and the Gmail message ID (to prevent duplicates). Bill suggestions are worked out on your device and stored only after you answer them; declined or deleted suggestions are remembered so they are not offered again. Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
-<p>Receipt photos are read on your device and are not uploaded; temporary copies are deleted. For voice entry, Tally asks your phone’s speech recogniser to work offline and does not record, keep or send audio itself. Notifications are created on your device and can include upcoming bills. The Google ML Kit library used to read receipts may send technical usage data to Google, but not the photo or its text.</p>
+<p>Receipt photos are read on your device and are not uploaded; temporary copies are deleted. For voice entry, Tally asks your phone’s speech recogniser to work offline and does not record, keep or send audio itself. Notifications are created on your device and can include upcoming bills. The Google ML Kit library used to read receipts may send technical usage data to Google, but not the photo or its text. At most once a day, and when you ask for it, the app reads a small file on this website (hosted by GitHub) to see the latest version number; no account or transaction data is sent.</p>
 <p>Data is not sold, shared, used for advertising, or used to train AI. Tally’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. You can export your transactions as a CSV file, saved only where you choose, import such a file again (it is read on your device; only the transactions and categories you approve are stored, not the file), and delete your account in Settings. Deleting it permanently removes your account, transactions, categories, rules, budgets and bills from the database and revokes Tally’s Google access; your emails are not touched. If you cannot open the app, open an issue at <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a> saying “delete my data” (issues are public, so do not include personal details). Effective December 24, 2026.</p>
+<p>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. You can export your transactions as a CSV file, saved only where you choose, import such a file again (it is read on your device; only the transactions and categories you approve are stored, not the file), and delete your account in Settings. Deleting it permanently removes your account, transactions, categories, rules, budgets and bills from the database and revokes Tally’s Google access; your emails are not touched. If you cannot open the app, open an issue at <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a> saying “delete my data” (issues are public, so do not include personal details). Effective December 26, 2026.</p>
 </section>
 </main>
 <footer><p>Tally adalah aplikasi pribadi, belum diverifikasi Google. Tidak ada iklan, pelacak, atau cookie di situs ini.</p>
