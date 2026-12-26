@@ -1,52 +1,320 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tally — catat pengeluaran dari email bank</title>
-<meta name="description" content="Tally mencatat pengeluaran non-tunai otomatis dari email notifikasi bank di Gmail kamu.">
-<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tally: catatan pengeluaran otomatis dari email bank</title>
+<meta name="description" content="Aplikasi Android gratis untuk pengguna bank di Indonesia. Tally membaca email notifikasi bank di HP kamu dan mencatat pengeluarannya.">
+<link rel="canonical" href="https://jiiooo.github.io/tally-site/">
+<link rel="alternate" hreflang="id" href="https://jiiooo.github.io/tally-site/">
+<link rel="alternate" hreflang="en" href="https://jiiooo.github.io/tally-site/en/">
+<link rel="alternate" hreflang="x-default" href="https://jiiooo.github.io/tally-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tally: catatan pengeluaran otomatis dari email bank">
+<meta property="og:description" content="Aplikasi Android gratis untuk pengguna bank di Indonesia. Tally membaca email notifikasi bank di HP kamu dan mencatat pengeluarannya.">
+<meta property="og:url" content="https://jiiooo.github.io/tally-site/">
+<meta property="og:image" content="https://jiiooo.github.io/tally-site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101114">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js','m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 </head>
-<body>
-<a class="skip" href="#isi">Lewati ke isi</a>
-<div class="wrap">
-<header class="top"><a class="brand" href="./"><svg  viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#C8F560"/><g stroke="#14170A" stroke-width="7.5" stroke-linecap="round" fill="none"><path d="M29 25V75"/><path d="M43 25V75"/><path d="M57 25V75"/><path d="M71 25V75"/><path d="M17 66L83 34"/></g></svg>Tally</a>
-<nav class="links" aria-label="Utama"><a href="./">Beranda</a> <a href="unduh.html">Unduh</a> <a href="privacy.html">Privasi</a></nav></header>
-<main id="isi" tabindex="-1">
-<section class="hero">
-<svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Logo Tally"><rect width="100" height="100" rx="28" fill="#C8F560"/><g stroke="#14170A" stroke-width="7.5" stroke-linecap="round" fill="none"><path class="s" style="--i:0" pathLength="1" d="M29 25V75"/><path class="s" style="--i:1" pathLength="1" d="M43 25V75"/><path class="s" style="--i:2" pathLength="1" d="M57 25V75"/><path class="s" style="--i:3" pathLength="1" d="M71 25V75"/><path class="s" style="--i:4" pathLength="1" d="M17 66L83 34"/></g></svg>
-<h1>Pengeluaran tercatat sendiri.</h1>
-<p class="lead">Tally membaca email notifikasi bank di Gmail kamu, lalu mencatat pengeluaran non-tunai tanpa kamu mengetik satu per satu.</p>
-<p><a class="button" href="unduh.html">Unduh untuk Android</a></p>
-<p class="status"><i aria-hidden="true"></i>Aplikasi pribadi untuk Android, belum diverifikasi Google.</p>
-</section>
-<section aria-labelledby="cara">
-<h2 id="cara">Cara kerja</h2>
-<ol class="steps panel">
-<li><span><strong>Masuk dengan Google</strong>Pakai akun Gmail yang menerima email dari bank.</span></li>
-<li><span><strong>Izinkan baca Gmail</strong>Izinnya hanya baca (read-only). Tally tidak bisa mengirim, mengubah, atau menghapus email.</span></li>
-<li><span><strong>Email bank dibaca di HP kamu</strong>Hanya email dari alamat resmi bank yang dicari, lalu diurai di perangkat.</span></li>
-<li><span><strong>Pengeluaran tercatat</strong>Nominal, penerima, waktu, dan kategori muncul otomatis. Email yang gagal dibaca masuk antrean “Perlu dicek”.</span></li>
-</ol>
-</section>
-<section aria-labelledby="bank">
-<h2 id="bank">Bank yang didukung</h2>
-<div class="banks">
-<div class="bank b-mandiri">Livin’ by Mandiri<small>Bank Mandiri</small></div>
-<div class="bank b-bni">wondr by BNI<small>Bank Negara Indonesia</small></div>
-<div class="bank b-blu">blu by BCA Digital<small>BCA Digital</small></div>
+<body class="home">
+<header class="nav">
+<div class="wrap nav__bar">
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+<a class="nav__logo" href="./" data-counter><svg class="tm logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="ghost" d="M29 25V75"/><path class="ghost" d="M43 25V75"/><path class="ghost" d="M57 25V75"/><path class="ghost" d="M71 25V75"/><path class="ghost" d="M17 66L83 34"/><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg>Tally</a>
+<nav class="nav__links" aria-label="Utama"><div class="nav__item"><a class="nav__link" href="#baca">Coba demo</a></div><div class="nav__item"><a class="nav__link" href="#atur">Anggaran</a></div><div class="nav__item"><a class="nav__link" href="unduh.html">Unduh</a></div><div class="nav__item"><a class="nav__link" href="privacy.html">Privasi</a></div></nav>
+<div class="nav__actions"><a class="nav__link lang" href="en/" hreflang="en" lang="en">English</a><a class="btn btn--primary" href="unduh.html">Unduh untuk Android</a></div>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </div>
-<p class="note" style="margin-top:.9rem">Nama dan warna di atas hanya penanda; Tally tidak berafiliasi dengan bank mana pun. Bank lain belum didukung.</p>
+<p class="sr" aria-live="polite" id="count-live"></p>
+</header>
+
+<main id="isi" tabindex="-1">
+<section class="hero on-lime" data-enter aria-labelledby="h-hero">
+<div class="wrap">
+<div class="hero-text">
+<div class="hero-words">
+<h1 id="h-hero">Pengeluaranmu tercatat sendiri dari email bank.</h1>
+<p class="hero__lead">Tally membaca email notifikasi bank di Gmail, langsung di HP kamu, lalu menuliskannya jadi catatan.</p>
+<div class="btn-row"><a class="btn btn--primary btn--xl" href="unduh.html">Unduh untuk Android<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+<p class="hero__fact">Gratis, kodenya terbuka. Android 7 ke atas, sekitar 16 MB.</p>
+</div>
+<div class="hero-visual"><div class="phone ui ui-phone" data-phone data-visual>
+<div class="phone__screen">
+<div class="app-top" aria-hidden="true"><svg class="tm mini lime" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg><b>Tally</b><svg viewBox="0 0 24 24"><path d="M6 8a7 7 0 0 1 11-1l2 2m0-5v5h-5M18 16a7 7 0 0 1-11 1l-2-2m0 5v-5h5"/></svg></div>
+<div class="app-add" aria-hidden="true"><span>Catat: Kopi 20rb gopay</span><b>↑</b></div>
+<p class="app-month">Desember 2026</p>
+<div class="stack" role="group" tabindex="0" aria-label="Kartu bank. Geser, atau pakai panah kiri dan kanan."><div class="bcard b-semua" style="--i:0">
+<div class="bcard__top"><span>Semua</span><svg class="tm mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg></div>
+<div class="bcard__body"><span class="bcard__label">Total pengeluaran</span><strong class="bcard__total">Rp 1.499.500</strong><span class="bcard__change"><span aria-hidden="true">↓</span> 6% lebih rendah dari periode yang sama bulan lalu</span><span class="bcard__count">21 transaksi</span></div>
+</div><div class="bcard b-mandiri" style="--i:1" aria-hidden="true">
+<div class="bcard__top"><span>Mandiri</span><svg class="tm mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg></div>
+<div class="bcard__body"></div>
+</div><div class="bcard b-bni" style="--i:2" aria-hidden="true">
+<div class="bcard__top"><span>BNI</span><svg class="tm mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg></div>
+<div class="bcard__body"></div>
+</div><div class="bcard b-blu" style="--i:3" aria-hidden="true">
+<div class="bcard__top"><span>blu</span><svg class="tm mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg></div>
+<div class="bcard__body"></div>
+</div></div>
+<div class="app-chips" role="group" aria-label="Pilih kartu"><button type="button" data-card="0" aria-pressed="true"><span>Semua</span></button><button type="button" data-card="1" aria-pressed="false"><span>Mandiri</span></button><button type="button" data-card="2" aria-pressed="false"><span>BNI</span></button><button type="button" data-card="3" aria-pressed="false"><span>blu</span></button></div>
+<p class="app-h">Pengeluaran harian</p>
+<p class="app-sum">Tertinggi Rp 417.000 pada tanggal 13.</p>
+<div class="bars" aria-hidden="true"><i class="" style="--v:0.048;--i:0"></i><i class="" style="--v:0.156;--i:1"></i><i class="" style="--v:0.029;--i:2"></i><i class="" style="--v:0.333;--i:3"></i><i class="" style="--v:0.144;--i:4"></i><i class="" style="--v:0.060;--i:5"></i><i class="" style="--v:0.036;--i:6"></i><i class="" style="--v:0.353;--i:7"></i><i class="" style="--v:0.146;--i:8"></i><i class="" style="--v:0.089;--i:9"></i><i class="" style="--v:0.597;--i:10"></i><i class="" style="--v:0.289;--i:11"></i><i class="" style="--v:1.000;--i:12"></i><i class="" style="--v:0.113;--i:13"></i><i class="today" style="--v:0.204;--i:14"></i><i class=" none" style="--v:0.000;--i:15"></i><i class=" none" style="--v:0.000;--i:16"></i><i class=" none" style="--v:0.000;--i:17"></i><i class=" none" style="--v:0.000;--i:18"></i><i class=" none" style="--v:0.000;--i:19"></i><i class=" none" style="--v:0.000;--i:20"></i><i class=" none" style="--v:0.000;--i:21"></i><i class=" none" style="--v:0.000;--i:22"></i><i class=" none" style="--v:0.000;--i:23"></i><i class=" none" style="--v:0.000;--i:24"></i><i class=" none" style="--v:0.000;--i:25"></i><i class=" none" style="--v:0.000;--i:26"></i><i class=" none" style="--v:0.000;--i:27"></i><i class=" none" style="--v:0.000;--i:28"></i><i class=" none" style="--v:0.000;--i:29"></i><i class=" none" style="--v:0.000;--i:30"></i></div>
+<div class="bars__axis" aria-hidden="true"><span>1</span><span>8</span><span>15</span><span>22</span><span>31</span></div>
+<div class="app-dock" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM15 4h5v7h-5zM15 15h5v5h-5z"/></svg>Ringkasan</b><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM7 9l2 2 3-3M14 9h3M7 16h10"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+</div>
+<p class="sr" role="status" data-card-status></p>
+</div></div>
+</div>
+</div>
 </section>
-<section aria-labelledby="priv">
-<h2 id="priv">Data kamu</h2>
-<p>Isi email tidak dikirim ke server dan tidak disimpan. Yang tersimpan hanya hasil urai (nominal, penerima, waktu, kategori), dan hanya kamu yang bisa melihatnya. Detail lengkap ada di <a href="privacy.html">kebijakan privasi</a>.</p>
+
+<section class="section on-night" id="baca" aria-labelledby="h-baca">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-baca">Email bank jadi catatan pengeluaran</h2>
+<p>Pilih satu email, lalu minta Tally membacanya. Pembacanya sama dengan yang ada di aplikasi.</p>
+</div>
+<div class="reader ui ui-reader" data-visual>
+<ul class="inbox" aria-label="Kotak masuk contoh"><li><button type="button" data-mail="mandiri" aria-pressed="true" aria-controls="mail-mandiri"><span class="from">Livin’ by Mandiri</span><span class="date">14 Des</span><span class="subj">Pembayaran Berhasil!</span></button></li><li><button type="button" data-mail="bni" aria-pressed="false" aria-controls="mail-bni"><span class="from">wondr by BNI</span><span class="date">10 Des</span><span class="subj">Transaksi berhasil!</span></button></li><li><button type="button" data-mail="blu" aria-pressed="false" aria-controls="mail-blu"><span class="from">blu</span><span class="date">12 Des</span><span class="subj">Transaksimu Pakai blu Berhasil</span></button></li><li><button type="button" data-mail="palsu" aria-pressed="false" aria-controls="mail-palsu"><span class="from">Livin’ by Mandiri</span><span class="date">15 Des</span><span class="subj">Pembayaran Berhasil!</span></button></li></ul>
+<div class="mailbox">
+<article class="mail" id="mail-mandiri" data-key="mandiri" data-sender="noreply.livin@bankmandiri.co.id" data-domain="bankmandiri.co.id" aria-label="Email Livin’ by Mandiri 14 Des">
+<header><p class="mail__subject">Pembayaran Berhasil!</p><p class="mail__from">Livin’ by Mandiri &lt;<span>noreply.livin&#64;bankmandiri.co.id</span>&gt;</p></header>
+<div class="mail__body" lang="id"><span class="ln">Livin&#x27; by Mandiri</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Pembayaran Berhasil</span>
+<span class="ln">Halo Kamu, Berikut adalah detail transaksi Anda dengan QR:</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Penerima</span>
+<span class="ln">KOPI CONTOH - ID</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Tanggal 14 Des 2026</span>
+<span class="ln">Jam 19:07:40 WIB</span>
+<span class="ln">Nominal Transaksi Rp 47.000,00</span>
+<span class="ln">No. Referensi 2600000000000000001</span>
+<span class="ln">No. Ref. QRIS 600000000001</span>
+<span class="ln">Pengakuisisi Bank Contoh</span>
+<span class="ln">Sumber Dana</span>
+<span class="ln">KAMU ****0000</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Simpan email ini sebagai referensi transaksi Anda.</span></div>
+</article><article class="mail" id="mail-bni" data-key="bni" data-sender="wondr@bni.co.id" data-domain="bni.co.id" aria-label="Email wondr by BNI 10 Des">
+<header><p class="mail__subject">Transaksi berhasil!</p><p class="mail__from">wondr by BNI &lt;<span>wondr&#64;bni.co.id</span>&gt;</p></header>
+<div class="mail__body" lang="id"><span class="ln">Transaksi berhasil!</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Hai, Kamu</span>
+<span class="ln">Terima kasih udah bertransaksi dengan wondr by BNI! Kamu baru aja bayar pakai QRIS dengan detail sebagai berikut:</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Penerima</span>
+<span class="ln">Toko Contoh</span>
+<span class="ln">JAKARTA SELATAN, ID</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Sumber dana</span>
+<span class="ln">KAMU</span>
+<span class="ln">TAPLUS MUDA • *******000</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Tanggal 10 Des 2026</span>
+<span class="ln">Waktu 08:14:46 WIB</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Detail pembayaran</span>
+<span class="ln">Nominal Rp37.000</span>
+<span class="ln">Total Rp37.000</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Detail transaksi</span>
+<span class="ln">Jenis transaksi QRIS</span>
+<span class="ln">Reference ID 20261210000000000001</span></div>
+</article><article class="mail" id="mail-blu" data-key="blu" data-sender="receipts@blubybcadigital.id" data-domain="blubybcadigital.id" aria-label="Email blu 12 Des">
+<header><p class="mail__subject">Transaksimu Pakai blu Berhasil</p><p class="mail__from">blu &lt;<span>receipts&#64;blubybcadigital.id</span>&gt;</p></header>
+<div class="mail__body" lang="id"><span class="ln">Hai Kamu,</span>
+<span class="ln">Terima kasih sudah menggunakan blu untuk transaksimu. Ini detail transaksi yang telah kamu lakukan:</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Total Bayar</span>
+<span class="ln">Rp86.500,00</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Nama Pemilik bluAccount</span>
+<span class="ln ln--gap"></span>
+<span class="ln">CONTOH CLOUD* PLAN</span>
+<span class="ln">bluVirtual Card •••• •••• •••• 0000</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Nominal dalam USD</span>
+<span class="ln">USD5,00</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Tgl &amp; Jam Transaksi</span>
+<span class="ln">12 Des 2026 12:52:39 WIB</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Tipe Transaksi</span>
+<span class="ln">Debit Online</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Lokasi</span>
+<span class="ln">Internasional</span>
+<span class="ln ln--gap"></span>
+<span class="ln">No. Ref blu</span>
+<span class="ln">100000000001</span></div>
+</article><article class="mail" id="mail-palsu" data-key="palsu" data-sender="noreply.livin@bankmandiri.co.id" data-domain="hadiah-contoh.example" aria-label="Email Livin’ by Mandiri 15 Des">
+<header><p class="mail__subject">Pembayaran Berhasil!</p><p class="mail__from">Livin’ by Mandiri &lt;<span>noreply.livin&#64;bankmandiri.co.id</span>&gt;</p></header>
+<div class="mail__body" lang="id"><span class="ln">Livin&#x27; by Mandiri</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Pembayaran Berhasil</span>
+<span class="ln">Halo Kamu, Berikut adalah detail transaksi Anda dengan QR:</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Penerima</span>
+<span class="ln">TOKO CONTOH HADIAH - ID</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Tanggal 14 Des 2026</span>
+<span class="ln">Jam 19:07:40 WIB</span>
+<span class="ln">Nominal Transaksi Rp 985.000,00</span>
+<span class="ln">No. Referensi 2600000000000000001</span>
+<span class="ln">No. Ref. QRIS 600000000001</span>
+<span class="ln">Pengakuisisi Bank Contoh</span>
+<span class="ln">Sumber Dana</span>
+<span class="ln">KAMU ****0000</span>
+<span class="ln ln--gap"></span>
+<span class="ln">Simpan email ini sebagai referensi transaksi Anda.</span></div>
+</article>
+<div class="mailbox__act"><button type="button" class="btn btn--primary" data-read>Baca dengan Tally</button></div>
+<div class="verdict" role="status" data-verdict></div>
+<noscript><p>Demo pembacaan butuh JavaScript. Di aplikasi, email dibaca otomatis.</p></noscript>
+</div>
+<div class="ledger" data-ledger>
+<h3 id="h-ledger1">Catatanmu</h3>
+<p class="ledger__empty">Belum ada catatan. Catatan dari demo muncul di sini.</p>
+<ul class="ledger__list" aria-labelledby="h-ledger1"></ul>
+<div class="five" data-five hidden>
+<p data-five-text></p>
+<a class="btn btn--primary" href="unduh.html">Unduh untuk Android</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section on-pale" id="catat" aria-labelledby="h-catat">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-catat">Catat pengeluaran dalam satu baris</h2>
+<p>Untuk uang tunai atau dompet digital yang tidak mengirim email. Tulis seperti kamu mengirim pesan.</p>
+</div>
+<div class="quick ui ui-quick" data-visual>
+<div class="quick__form">
+<form data-quick novalidate>
+<label for="q">Kamu bayar apa, berapa, pakai apa</label>
+<div class="quick__row"><input id="q" name="q" type="text" autocomplete="off" enterkeyhint="done" placeholder="Kopi 20rb gopay" aria-describedby="q-hint"><button type="submit" class="btn btn--primary">Catat</button></div>
+</form>
+<dl class="seen">
+<div><dt>Nominal</dt><dd data-seen="amount">…</dd></div>
+<div><dt>Nama</dt><dd data-seen="name">…</dd></div>
+<div><dt>Sumber</dt><dd data-seen="source">…</dd></div>
+</dl>
+<p class="quick__hint" id="q-hint" role="status">Ketik di atas, atau pakai salah satu contoh.</p>
+<ul class="examples" aria-label="Contoh"><li><button type="button" class="btn btn--secondary" data-example>Kopi 20rb gopay</button></li><li><button type="button" class="btn btn--secondary" data-example>kos 2 juta 500 ribu mandiri</button></li><li><button type="button" class="btn btn--secondary" data-example>gaji 5jt bni</button></li></ul>
+<noscript><p>Demo ini butuh JavaScript.</p></noscript>
+</div>
+<div class="ledger" data-ledger>
+<h3 id="h-ledger2">Catatanmu</h3>
+<p class="ledger__empty">Belum ada catatan. Catatan dari demo muncul di sini.</p>
+<ul class="ledger__list" aria-labelledby="h-ledger2"></ul>
+<div class="five" data-five hidden>
+<p data-five-text></p>
+<a class="btn btn--primary" href="unduh.html">Unduh untuk Android</a>
+</div>
+</div>
+</div>
+<p class="count-note">Setiap catatan yang kamu buat di halaman ini menggambar satu garis pada logo di kiri atas.</p>
+</div>
+</section>
+
+<section class="section on-night" id="atur" aria-labelledby="h-atur">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-atur">Anggaran belanja dan tagihan bulanan</h2>
+<p>Geser batas belanja dan tanggalnya. Tally memberi tahu sisa uangmu per hari.</p>
+</div>
+<div class="plan ui ui-plan" data-visual>
+<div class="panel-app budget" data-budget>
+<p class="budget__name">Belanja</p>
+<p class="budget__num"><strong data-b="spent">Rp 521.000</strong> <span data-b="of">dari Rp 600.000</span></p>
+<div class="budget__bar" aria-hidden="true"><i></i><b></b></div>
+<p class="budget__line" data-b="line" role="status">Hampir habis · sisa Rp 79.000 · 17 hari lagi · ± Rp 4.000/hari</p>
+<div class="slide"><label for="limit">Batas belanja sebulan</label><output for="limit" data-b="limit">Rp 600.000</output><input id="limit" type="range" min="400000" max="1500000" step="25000" value="600000"></div>
+<div class="slide"><label for="day">Tanggal hari ini</label><output for="day" data-b="day">15 Des</output><input id="day" type="range" min="1" max="31" step="1" value="15"></div>
+</div>
+<div class="panel-app bill" data-bill>
+<div data-bill-ask>
+<p class="bill__title">Internet Contoh sepertinya tagihan bulanan</p>
+<p class="bill__detail">Dibayar sekitar tanggal 14, Rp 350.000.</p>
+<div class="bill__act"><button type="button" class="btn btn--primary" data-bill-yes>Ya, ingatkan</button><button type="button" class="btn btn--secondary" data-bill-no>Bukan</button></div>
+</div>
+<div data-bill-done hidden><p class="bill__title" data-bill-msg></p><button type="button" class="btn btn--secondary" data-bill-undo>Urungkan</button></div>
+<p class="sr" role="status" data-bill-status></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section on-pale" id="data" aria-labelledby="h-data">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-data">Data pengeluaranmu dan ke mana perginya</h2>
+<p>Tekan satu jenis data untuk melihat ke mana perginya.</p>
+</div>
+<div class="flow ui ui-flow" data-visual>
+<div class="flow__box flow__phone"><h3>Tinggal di HP kamu</h3><ul><li><button type="button" data-item="email" data-where="phone" aria-pressed="false">Isi email</button></li><li><button type="button" data-item="struk" data-where="phone" aria-pressed="false">Foto struk</button></li><li><button type="button" data-item="suara" data-where="phone" aria-pressed="false">Suara</button></li></ul></div>
+<div class="flow__box flow__server"><h3>Disimpan untukmu</h3><ul><li><button type="button" data-item="nominal" data-where="server" aria-pressed="false">Nominal</button></li><li><button type="button" data-item="nama" data-where="server" aria-pressed="false">Nama penerima</button></li><li><button type="button" data-item="waktu" data-where="server" aria-pressed="false">Waktu</button></li><li><button type="button" data-item="kategori" data-where="server" aria-pressed="false">Kategori</button></li></ul></div>
+</div>
+<dl class="flow__detail" aria-live="polite"><div data-detail="email"><dt>Isi email</dt><dd>Dibaca di HP kamu, lalu tidak disimpan. Isinya tidak dikirim ke server.</dd></div><div data-detail="struk"><dt>Foto struk</dt><dd>Dibaca di HP, salinan sementaranya dihapus. Yang disimpan hanya hasil yang kamu setujui. Pustaka pembaca teks dari Google bisa mengirim data teknis, tanpa foto atau teksnya.</dd></div><div data-detail="suara"><dt>Suara</dt><dd>Tally meminta pengenal suara di HP bekerja offline, dan tidak merekam atau mengirim suaramu.</dd></div><div data-detail="nominal"><dt>Nominal</dt><dd>Disimpan di database Tally di Supabase, supaya totalmu bisa dihitung. Hanya akunmu yang bisa membacanya.</dd></div><div data-detail="nama"><dt>Nama penerima</dt><dd>Disimpan supaya daftarmu bisa dibaca. Nomor rekening tujuan tidak disimpan.</dd></div><div data-detail="waktu"><dt>Waktu</dt><dd>Disimpan bersama nominalnya, supaya masuk ke hari yang benar.</dd></div><div data-detail="kategori"><dt>Kategori</dt><dd>Disimpan bersama transaksinya. Kamu bisa menggantinya.</dd></div></dl>
+<div class="promises">
+<p>Akses Gmail hanya baca. Tanpa iklan, tanpa pelacak, dan kodenya terbuka di GitHub.</p>
+<p><a class="link" href="privacy.html">Baca kebijakan privasi</a> <a class="link" href="https://github.com/Jiiooo/tally">Lihat kode di GitHub</a></p>
+</div>
+</div>
 </section>
 </main>
-<footer><p>Tally adalah aplikasi pribadi, belum diverifikasi Google. Tidak ada iklan, pelacak, atau cookie di situs ini.</p>
-<p><a href="privacy.html">Kebijakan privasi</a> · Kontak: <a href="https://github.com/Jiiooo/tally-site/issues">GitHub Issues</a></p></footer>
+<footer class="footer closing on-lime" aria-labelledby="h-close">
+<div class="wrap">
+<div class="close">
+<div class="close__main">
+<h2 id="h-close">Pasang Tally di HP kamu</h2>
+<svg class="tm big" viewBox="0 0 100 100" role="img" aria-label="Logo Tally, garisnya terisi sesuai catatanmu"><rect width="100" height="100" rx="28"/><g><path class="ghost" d="M29 25V75"/><path class="ghost" d="M43 25V75"/><path class="ghost" d="M57 25V75"/><path class="ghost" d="M71 25V75"/><path class="ghost" d="M17 66L83 34"/><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg>
+<p data-close-text>Email bankmu sudah menyimpan angkanya. Tally yang menuliskannya.</p>
+<div class="btn-row"><a class="btn btn--primary btn--xl" href="unduh.html">Unduh untuk Android<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
 </div>
+<div class="close__limits">
+<h3>Batasnya, terus terang</h3>
+<ul>
+<li>Bank yang dibaca: Livin’ by Mandiri, wondr by BNI, dan blu by BCA Digital.</li>
+<li>Google belum memverifikasi aplikasinya, jadi akan muncul peringatan.</li>
+<li>Saat ini paling banyak 100 pengguna bisa menghubungkan Gmail.</li>
+<li>Hanya untuk HP Android 64-bit.</li>
+</ul>
+</div>
+</div>
+<div class="closing__links">
+<ul class="foot-links">
+<li><a href="unduh.html">Unduh dan pasang</a></li>
+<li><a href="privacy.html">Kebijakan privasi</a></li>
+<li><a href="https://github.com/Jiiooo/tally">Kode di GitHub</a></li>
+<li><a href="https://github.com/Jiiooo/tally-site/issues">Lapor masalah</a></li>
+<li><a href="en/" hreflang="en" lang="en">English</a></li>
+</ul>
+<p class="legal">Tally adalah aplikasi pribadi dan belum diverifikasi Google. Nama dan warna bank hanya penanda; Tally tidak berafiliasi dengan bank mana pun. Situs ini tanpa iklan, pelacak, atau cookie.</p>
+</div>
+</div>
+</footer>
+<script src="js/tally-parser.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
 </body>
 </html>
