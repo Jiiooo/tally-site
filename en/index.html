@@ -41,7 +41,7 @@
 </header>
 
 <main id="isi" tabindex="-1">
-<section class="hero on-lime" data-enter aria-labelledby="h-hero">
+<section class="hero on-lime" aria-labelledby="h-hero">
 <div class="wrap">
 <div class="hero-text">
 <div class="hero-words">
@@ -54,10 +54,10 @@
 <div class="phone__screen">
 <div class="app-top" aria-hidden="true"><svg class="tm mini lime" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg><b>Tally</b><svg viewBox="0 0 24 24"><path d="M6 8a7 7 0 0 1 11-1l2 2m0-5v5h-5M18 16a7 7 0 0 1-11 1l-2-2m0 5v-5h5"/></svg></div>
 <div class="app-add" aria-hidden="true"><span>Add: Coffee 20k gopay</span><b>↑</b></div>
-<p class="app-month">December 2026</p>
+<p class="app-month">December 2026<span class="swipe-hint" aria-hidden="true">swipe the card ←</span></p>
 <div class="stack" role="group" tabindex="0" aria-label="Bank cards. Swipe, or use the left and right arrow keys."><div class="bcard b-semua" style="--i:0">
 <div class="bcard__top"><span>All</span><svg class="tm mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg></div>
-<div class="bcard__body"><span class="bcard__label">Total spending</span><strong class="bcard__total">Rp 1.499.500</strong><span class="bcard__change"><span aria-hidden="true">↓</span> 6% lower than the same period last month</span><span class="bcard__count">21 transactions</span></div>
+<div class="bcard__body"><span class="bcard__label">Total spending</span><strong class="bcard__total">Rp 1.499.500</strong><span class="bcard__count">21 transactions</span></div>
 </div><div class="bcard b-mandiri" style="--i:1" aria-hidden="true">
 <div class="bcard__top"><span>Mandiri</span><svg class="tm mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28"/><g><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg></div>
 <div class="bcard__body"></div>
@@ -207,31 +207,15 @@
 <p>For cash or an e-wallet that sends no email. Type it the way you would text it.</p>
 </div>
 <div class="quick ui ui-quick" data-visual>
-<div class="quick__form">
 <form data-quick novalidate>
 <label for="q">What you paid for, how much, with what</label>
-<div class="quick__row"><input id="q" name="q" type="text" autocomplete="off" enterkeyhint="done" placeholder="Coffee 20k gopay" aria-describedby="q-hint"><button type="submit" class="btn btn--primary">Add</button></div>
+<div class="line"><div class="line__mirror" aria-hidden="true"><span></span></div><input id="q" name="q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Coffee 20k gopay" aria-describedby="q-hint"></div>
+<div class="line__act"><ul class="examples" aria-label="Examples"><li><button type="button" class="btn btn--secondary" data-example>Coffee 20k gopay</button></li><li><button type="button" class="btn btn--secondary" data-example>rent 2 million 500 thousand mandiri</button></li><li><button type="button" class="btn btn--secondary" data-example>salary 5m bni</button></li></ul><button type="submit" class="btn btn--primary btn--xl">Add</button></div>
 </form>
-<dl class="seen">
-<div><dt>Amount</dt><dd data-seen="amount">…</dd></div>
-<div><dt>Name</dt><dd data-seen="name">…</dd></div>
-<div><dt>Source</dt><dd data-seen="source">…</dd></div>
-</dl>
 <p class="quick__hint" id="q-hint" role="status">Type above, or use one of the examples.</p>
-<ul class="examples" aria-label="Examples"><li><button type="button" class="btn btn--secondary" data-example>Coffee 20k gopay</button></li><li><button type="button" class="btn btn--secondary" data-example>rent 2 million 500 thousand mandiri</button></li><li><button type="button" class="btn btn--secondary" data-example>salary 5m bni</button></li></ul>
+<div class="last"><p data-last>Your latest record shows up here, and each one draws a stroke on the logo at the top left.</p><a class="link" data-last-dl href="download.html" hidden>Download for Android</a></div>
 <noscript><p>This demo needs JavaScript.</p></noscript>
 </div>
-<div class="ledger" data-ledger>
-<h3 id="h-ledger2">Your list</h3>
-<p class="ledger__empty">Nothing yet. What you record in the demos shows up here.</p>
-<ul class="ledger__list" aria-labelledby="h-ledger2"></ul>
-<div class="five" data-five hidden>
-<p data-five-text></p>
-<a class="btn btn--primary" href="download.html">Download for Android</a>
-</div>
-</div>
-</div>
-<p class="count-note">Each record you make on this page draws one stroke on the logo at the top left.</p>
 </div>
 </section>
 
@@ -239,17 +223,19 @@
 <div class="wrap">
 <div class="section-head">
 <h2 id="h-atur">Spending budget and monthly bills</h2>
-<p>Move the shopping limit and the date. Tally works out what is left per day.</p>
+<p>Move the shopping limit, then drag across the days. Tally works out your daily allowance.</p>
 </div>
-<div class="plan ui ui-plan" data-visual>
-<div class="panel-app budget" data-budget>
-<p class="budget__name">Shopping</p>
-<p class="budget__num"><strong data-b="spent">Rp 521.000</strong> <span data-b="of">of Rp 600.000</span></p>
-<div class="budget__bar" aria-hidden="true"><i></i><b></b></div>
-<p class="budget__line" data-b="line" role="status">Almost used up · Rp 79.000 left · 17 days to go · ± Rp 4.000/day</p>
+<div class="plan ui ui-plan" data-visual data-budget>
+<div class="plan__top">
+<p class="daily" role="status"><strong data-b="big">Rp 4.000</strong> <span data-b="unit">per day</span></p>
+<div class="plan__ctl">
+<p class="budget__num"><span>Shopping</span> <strong data-b="spent">Rp 521.000</strong> <span data-b="of">of Rp 600.000</span></p>
+<p class="budget__line" data-b="line">Almost used up · Rp 79.000 left · 17 days to go</p>
 <div class="slide"><label for="limit">Monthly shopping limit</label><output for="limit" data-b="limit">Rp 600.000</output><input id="limit" type="range" min="400000" max="1500000" step="25000" value="600000"></div>
-<div class="slide"><label for="day">Today’s date</label><output for="day" data-b="day">15 Dec</output><input id="day" type="range" min="1" max="31" step="1" value="15"></div>
 </div>
+</div>
+<div class="comb" role="slider" tabindex="0" aria-label="Today’s date" aria-valuemin="1" aria-valuemax="31" aria-valuenow="15" aria-valuetext="15 December"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i><i style="--n:25"></i><i style="--n:26"></i><i style="--n:27"></i><i style="--n:28"></i><i style="--n:29"></i><i style="--n:30"></i><i style="--n:31"></i><svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></div>
+<p class="comb__axis" aria-hidden="true"><span>1 Dec</span><span data-b="day">Today 15 Dec</span><span>31 Dec</span></p>
 <div class="panel-app bill" data-bill>
 <div data-bill-ask>
 <p class="bill__title">Sample Internet looks like a monthly bill</p>
@@ -266,14 +252,16 @@
 <section class="section on-pale" id="data" aria-labelledby="h-data">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-data">Your spending data and where it goes</h2>
-<p>Press a kind of data to see where it goes.</p>
+<h2 id="h-data">Your spending data and where it goes</h2>
+<p>Press a kind of data and see whether it crosses the line.</p>
 </div>
 <div class="flow ui ui-flow" data-visual>
-<div class="flow__box flow__phone"><h3>Stays on your phone</h3><ul><li><button type="button" data-item="email" data-where="phone" aria-pressed="false">Email text</button></li><li><button type="button" data-item="struk" data-where="phone" aria-pressed="false">Receipt photo</button></li><li><button type="button" data-item="suara" data-where="phone" aria-pressed="false">Voice</button></li></ul></div>
-<div class="flow__box flow__server"><h3>Saved for you</h3><ul><li><button type="button" data-item="nominal" data-where="server" aria-pressed="false">Amount</button></li><li><button type="button" data-item="nama" data-where="server" aria-pressed="false">Who you paid</button></li><li><button type="button" data-item="waktu" data-where="server" aria-pressed="false">Time</button></li><li><button type="button" data-item="kategori" data-where="server" aria-pressed="false">Category</button></li></ul></div>
+<div class="device"><h3>Your phone</h3>
+<p>Stays here</p><ul><li><button type="button" data-item="email" data-where="phone" aria-pressed="false">Email text</button></li><li><button type="button" data-item="struk" data-where="phone" aria-pressed="false">Receipt photo</button></li><li><button type="button" data-item="suara" data-where="phone" aria-pressed="false">Voice</button></li></ul>
+<p>Sent to be saved</p><ul><li><button type="button" data-item="nominal" data-where="server" aria-pressed="false">Amount</button></li><li><button type="button" data-item="nama" data-where="server" aria-pressed="false">Who you paid</button></li><li><button type="button" data-item="waktu" data-where="server" aria-pressed="false">Time</button></li><li><button type="button" data-item="kategori" data-where="server" aria-pressed="false">Category</button></li></ul></div>
+<div class="border"><dl class="flow__detail" aria-live="polite"><div data-detail="email"><dt>Email text</dt><dd>Read on your phone and not kept. Its text is never sent to a server.</dd></div><div data-detail="struk"><dt>Receipt photo</dt><dd>Read on the phone and the temporary copy is deleted. Only the result you approve is saved. Google’s text reading library may send technical data, without the photo or its text.</dd></div><div data-detail="suara"><dt>Voice</dt><dd>Tally asks your phone’s speech recogniser to work offline, and does not record or send your voice.</dd></div><div data-detail="nominal"><dt>Amount</dt><dd>Saved in Tally’s database on Supabase so your totals can be added up. Only your account can read it.</dd></div><div data-detail="nama"><dt>Who you paid</dt><dd>Saved so your list makes sense. The destination account number is not saved.</dd></div><div data-detail="waktu"><dt>Time</dt><dd>Saved with the amount so it lands on the right day.</dd></div><div data-detail="kategori"><dt>Category</dt><dd>Saved with the transaction. You can change it.</dd></div></dl></div>
+<div class="store"><h3>Saved for you</h3><ul><li data-slot="nominal">Amount</li><li data-slot="nama">Who you paid</li><li data-slot="waktu">Time</li><li data-slot="kategori">Category</li></ul></div>
 </div>
-<dl class="flow__detail" aria-live="polite"><div data-detail="email"><dt>Email text</dt><dd>Read on your phone and not kept. Its text is never sent to a server.</dd></div><div data-detail="struk"><dt>Receipt photo</dt><dd>Read on the phone and the temporary copy is deleted. Only the result you approve is saved. Google’s text reading library may send technical data, without the photo or its text.</dd></div><div data-detail="suara"><dt>Voice</dt><dd>Tally asks your phone’s speech recogniser to work offline, and does not record or send your voice.</dd></div><div data-detail="nominal"><dt>Amount</dt><dd>Saved in Tally’s database on Supabase so your totals can be added up. Only your account can read it.</dd></div><div data-detail="nama"><dt>Who you paid</dt><dd>Saved so your list makes sense. The destination account number is not saved.</dd></div><div data-detail="waktu"><dt>Time</dt><dd>Saved with the amount so it lands on the right day.</dd></div><div data-detail="kategori"><dt>Category</dt><dd>Saved with the transaction. You can change it.</dd></div></dl>
 <div class="promises">
 <p>Gmail access is read only. No ads, no trackers, and the code is open on GitHub.</p>
 <p><a class="link" href="../privacy.html#english">Read the privacy policy</a> <a class="link" href="https://github.com/Jiiooo/tally">See the code on GitHub</a></p>
@@ -286,10 +274,10 @@
 <div class="close">
 <div class="close__main">
 <h2 id="h-close">Put Tally on your phone</h2>
-<svg class="tm big" viewBox="0 0 100 100" role="img" aria-label="The Tally logo, filled by what you recorded"><rect width="100" height="100" rx="28"/><g><path class="ghost" d="M29 25V75"/><path class="ghost" d="M43 25V75"/><path class="ghost" d="M57 25V75"/><path class="ghost" d="M71 25V75"/><path class="ghost" d="M17 66L83 34"/><path class="stroke" pathLength="1" d="M29 25V75"/><path class="stroke" pathLength="1" d="M43 25V75"/><path class="stroke" pathLength="1" d="M57 25V75"/><path class="stroke" pathLength="1" d="M71 25V75"/><path class="stroke" pathLength="1" d="M17 66L83 34"/></g></svg>
-<p data-close-text>Your bank emails already hold the numbers. Tally writes them down.</p>
+<p data-close-text role="status">One stroke for each record you make on this page. Try pressing the strokes.</p>
 <div class="btn-row"><a class="btn btn--primary btn--xl" href="download.html">Download for Android<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
 </div>
+<button type="button" class="tap" data-tap aria-label="Draw one tally stroke"><svg class="tm big" viewBox="0 0 1000 220" aria-hidden="true"><g><path class="ghost" d="M200 24V196"/><path class="ghost" d="M400 24V196"/><path class="ghost" d="M600 24V196"/><path class="ghost" d="M800 24V196"/><path class="ghost" d="M40 172L960 48"/><path class="stroke" pathLength="1" d="M200 24V196"/><path class="stroke" pathLength="1" d="M400 24V196"/><path class="stroke" pathLength="1" d="M600 24V196"/><path class="stroke" pathLength="1" d="M800 24V196"/><path class="stroke" pathLength="1" d="M40 172L960 48"/></g></svg></button>
 <div class="close__limits">
 <h3>The limits, plainly</h3>
 <ul>

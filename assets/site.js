@@ -20,7 +20,7 @@
     count++;
     typedTotal += typed;
     for (const mark of $$('[data-counter] .tm, .tm.big')) {
-      $$('.stroke', mark).forEach((s, i) => s.classList.toggle('on', i < count));
+      $$('.stroke', mark).forEach((s, i) => s.classList.toggle('on', i < count || (mark.classList.contains('big') && s.classList.contains('on'))));
     }
     const logo = $('[data-counter]');
     logo.classList.remove('bump'); void logo.offsetWidth; logo.classList.add('bump');
@@ -30,9 +30,10 @@
         : t(`Yang kamu ketik cuma ${typedTotal} huruf.`, `All you typed was ${typedTotal} characters.`);
       say = t(`${count} pengeluaran tercatat. `, `${count} records made. `) + kali;
       for (const box of $$('[data-five]')) { box.hidden = false; $('[data-five-text]', box).textContent = say; }
-      $('[data-close-text]').textContent = say;
+      $('[data-last-dl]').hidden = false;
     }
     $('#count-live').textContent = say;
+    $('[data-close-text]').textContent = say;
   }
 
   /* ------------------------------------------------------------ the shared list */
@@ -78,6 +79,9 @@
       $('.ledger__empty', ledger).hidden = true;
       first ||= li;
     }
+    const last = $('[data-last]');
+    last.textContent = t('Terakhir dicatat: ', 'Last recorded: ') + `${name}, ${income ? '+ ' : ''}${rupiah(amount)} · ${CATS[cat][0]}`;
+    last.parentElement.classList.remove('new'); void last.offsetWidth; last.parentElement.classList.add('new');
     return first;
   }
 
@@ -97,6 +101,7 @@
     for (const m of $$('.mail')) m.classList.toggle('is-open', m.dataset.key === key);
     open = $(`#mail-${key}`);
     verdict.textContent = ''; verdict.className = 'verdict';
+    $('.stamp')?.remove();
     const done = read.has(key);
     readBtn.disabled = done;
     readBtn.textContent = done ? t('Sudah tercatat', 'Already recorded') : t('Baca dengan Tally', 'Read with Tally');
@@ -167,6 +172,8 @@
           ? t(`Pengirimnya tidak bisa dibuktikan. Alamatnya mirip bank, tetapi tanda tangan emailnya milik ${dom}. `,
             `The sender could not be verified. The address looks like the bank’s, but the email is signed by ${dom}. `)
           : '') + t(`Jawaban pembaca: “${result.reason}”.`, `The reader answered: “${result.reason}”.`)));
+      open.append(el('span', 'stamp', t('Ditolak', 'Refused')));
+      nearest(verdict);
       verdict.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 320 });
       return;
     }
@@ -187,41 +194,92 @@
     verdict.append(el('strong', '', t('Tercatat.', 'Recorded.')),
       el('span', '', `${result.merchant}, ${rupiah(result.amount)}, ${when}. ${CATS[category(result.merchant)][0]}.`));
     record(0);
+    nearest(verdict);
   }
+  // on a phone the answer must be on screen without scrolling by hand
+  const nearest = node => { if (innerWidth < 640) node.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 
   /* ------------------------------------------------------------ one line */
   const SOURCE = { mandiri: 'Mandiri', bni: 'BNI', blu: 'blu', jago: 'Jago', gopay: 'GoPay', ovo: 'OVO', dana: 'DANA', shopeepay: 'ShopeePay' };
+  // the app's card colours, for the source word inside the sentence
+  const TINT = { mandiri: ['#2456e0', '#fff'], bni: ['#ff7a45', '#1f0b02'], blu: ['#23262c', '#fff'], jago: ['#f2b705', '#1a1404'],
+    gopay: ['#0a6e55', '#fff'], ovo: ['#5b34a8', '#fff'], dana: ['#08688f', '#fff'], shopeepay: ['#b4205a', '#fff'] };
   const form = $('[data-quick]');
-  let typed = false;
+  const line = $('.line'), mirror = $('.line__mirror span');
+  let typed = false, auto = 0, autoFilled = false;
   const parse = () => JSON.parse(window.tallyQuick(form.q.value, EN));
   function hint(r) {
     if (!form.q.value.trim()) return t('Ketik di atas, atau pakai salah satu contoh.', 'Type above, or use one of the examples.');
     if (r.amount == null) return t('Nominalnya belum terbaca. Tulis seperti 20rb, 2 juta, atau 5jt.', 'No amount yet. Write it like 20k, 2 million or 5m.');
     if (!r.name) return t('Tambahkan namanya juga, misalnya “kopi”.', 'Add what it was for, for example “coffee”.');
-    return r.income ? t('Terbaca sebagai uang masuk.', 'Read as money in.') : t('Sudah terbaca. Tekan Catat.', 'Got it. Press Add.');
+    const src = r.source == null ? '' : `, ${SOURCE[r.source] || r.source}`;
+    return t(`Terbaca: ${r.name}, ${rupiah(r.amount)}${src}${r.income ? ', uang masuk' : ''}.`, `Read as ${r.name}, ${rupiah(r.amount)}${src}${r.income ? ', money in' : ''}.`);
   }
+
+  // colour the parts of the sentence the parser's answer came from
+  function paint(r) {
+    const text = form.q.value, spans = [];
+    const take = (re, cls, label) => {
+      for (const m of text.matchAll(re)) {
+        const a = m.index, b = a + m[0].length;
+        if (b > a && !spans.some(s => a < s.b && b > s.a)) { spans.push({ a, b, cls, label }); return true; }
+      }
+      return false;
+    };
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (r.source != null) take(new RegExp(`\\b${esc(r.source)}\\b`, 'gi'), 's-source', t('Sumber', 'Source'));
+    if (r.amount != null) {
+      const n = '(?:rp\\.?\\s*)?\\d[\\d.,]*(?:\\s*(?:ribu|rb|k|juta|jt|million|thousand|hundred|ratus|m)\\b)?';
+      take(new RegExp(`${n}(?:\\s+${n})*`, 'gi'), 's-amount', t('Nominal', 'Amount'));
+    }
+    if (r.name) {
+      if (!take(new RegExp(esc(r.name), 'gi'), 's-name', t('Nama', 'Name')))
+        for (const word of r.name.split(/\s+/)) take(new RegExp(esc(word), 'gi'), 's-name', t('Nama', 'Name'));
+    }
+    spans.sort((x, y) => x.a - y.a);
+    mirror.textContent = '';
+    let at = 0;
+    for (const s of spans) {
+      const part = el('b', s.cls, text.slice(s.a, s.b));
+      part.dataset.l = s.label;
+      if (s.cls === 's-source' && TINT[r.source]) { part.style.setProperty('--c', TINT[r.source][0]); part.style.setProperty('--ci', TINT[r.source][1]); }
+      mirror.append(text.slice(at, s.a), part);
+      at = s.b;
+    }
+    mirror.append(text.slice(at));
+  }
+
+  // one line at any width: the type shrinks before the sentence would run off
+  function fit() {
+    const base = Math.max(32, Math.min(84, innerWidth * .06));
+    line.style.setProperty('--fs', base + 'px');
+    const w = mirror.offsetWidth, room = line.clientWidth - 8;
+    if (w > room) line.style.setProperty('--fs', Math.max(20, base * room / w) + 'px');
+    scrollMirror();
+  }
+  function scrollMirror() { mirror.style.transform = `translateX(${-form.q.scrollLeft}px)`; }
   function preview() {
     const r = parse();
-    const seen = {
-      amount: r.amount == null ? null : rupiah(r.amount), name: r.name, source: r.source == null ? null : SOURCE[r.source] || r.source,
-    };
-    for (const [k, v] of Object.entries(seen)) {
-      const dd = $(`[data-seen="${k}"]`);
-      dd.textContent = v ?? '…';
-      dd.parentElement.classList.toggle('got', v != null);
-    }
+    paint(r);
+    fit();
     const h = $('#q-hint');
     if (h.textContent !== hint(r)) h.textContent = hint(r);
     return r;
   }
-  form.q.addEventListener('input', () => { typed = true; preview(); });
+  const stopAuto = () => { clearInterval(auto); auto = -1; };
+  form.q.addEventListener('input', () => { stopAuto(); autoFilled = false; typed = true; preview(); });
+  form.q.addEventListener('focus', () => { stopAuto(); if (autoFilled) { autoFilled = false; form.q.value = ''; preview(); } });
+  form.addEventListener('pointerdown', stopAuto);
+  for (const type of ['scroll', 'keyup', 'click']) form.q.addEventListener(type, scrollMirror);
+  addEventListener('resize', fit);
   form.addEventListener('submit', e => {
     e.preventDefault();
+    stopAuto();
     const r = preview();
     if (r.amount == null || r.amount <= 0) {
       form.q.setAttribute('aria-invalid', 'true');
       form.q.focus();
-      form.q.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 320 });
+      line.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 320 });
       return;
     }
     form.q.removeAttribute('aria-invalid');
@@ -232,25 +290,40 @@
     });
     record(typed ? form.q.value.length : 0);
     form.q.value = '';
-    typed = false;
+    typed = autoFilled = false;
     preview();
     $('#q-hint').textContent = t(`Tercatat: ${name}, ${rupiah(r.amount)}.`, `Recorded: ${name}, ${rupiah(r.amount)}.`);
   });
   for (const b of $$('[data-example]')) {
-    b.addEventListener('click', () => { form.q.value = b.textContent; typed = false; preview(); });
+    b.addEventListener('click', () => { stopAuto(); form.q.value = b.textContent; typed = autoFilled = false; preview(); });
   }
+  // the first time the line is seen empty, one example types itself; any touch stops it
+  new IntersectionObserver((seen, obs) => {
+    if (!seen[0].isIntersecting) return;
+    obs.disconnect();
+    if (auto || form.q.value) return;
+    const sample = $('[data-example]').textContent;
+    let n = 0;
+    autoFilled = true;
+    auto = setInterval(() => {
+      form.q.value = sample.slice(0, ++n);
+      preview();
+      if (n >= sample.length) stopAuto();
+    }, 90);
+  }, { threshold: 1 }).observe(line);
+  document.fonts.ready.then(fit);
 
   /* the parser is deferred before this script, so it is here */
-  for (const b of $$('[data-mail]')) b.addEventListener('click', () => show(b.dataset.mail));
+  for (const b of $$('[data-mail]')) b.addEventListener('click', () => { show(b.dataset.mail); nearest(readBtn); });
   readBtn.addEventListener('click', readMail);
   show('mandiri');
 
   /* ------------------------------------------------------------ the card stack */
   const CARDS = [
-    { name: t('Semua', 'All'), change: -6, count: 21 },
-    { name: 'Mandiri', change: 11, count: 12 },
-    { name: 'BNI', change: -18, count: 6 },
-    { name: 'blu', change: 4, count: 3 },
+    { name: t('Semua', 'All'), count: 21 },
+    { name: 'Mandiri', count: 12 },
+    { name: 'BNI', count: 6 },
+    { name: 'blu', count: 3 },
   ];
   const M = [20000, 47000, 0, 85000, 23000, 0, 15000, 147000, 45000, 0, 228000, 34000, 118000, 47000, 63000];
   const B = [0, 18000, 12000, 0, 37000, 25000, 0, 0, 0, 37000, 21000, 0, 299000, 0, 22000];
@@ -263,6 +336,8 @@
   let index = 0, pos = 0, vel = 0, frame = 0;
 
   const width = () => stack.clientWidth;
+  // the hero phone is zoomed on a desktop: pointer distances are in screen pixels
+  const onScreen = () => stack.getBoundingClientRect().width;
   function place() {
     cards.forEach((c, i) => {
       const d = i - pos, behind = Math.max(0, d), gone = Math.min(0, d);
@@ -308,12 +383,8 @@
       const body = $('.bcard__body', c);
       if (!body.firstElementChild) {
         body.append(el('span', 'bcard__label', t('Total pengeluaran', 'Total spending')), el('strong', 'bcard__total', rupiah(0)),
-          el('span', 'bcard__change'), el('span', 'bcard__count'));
+          el('span', 'bcard__count'));
       }
-      const up = card.change > 0;
-      const change = $('.bcard__change', body);
-      change.textContent = `${up ? '↑' : '↓'} ` + t(`${Math.abs(card.change)}% lebih ${up ? 'tinggi' : 'rendah'} dari periode yang sama bulan lalu`,
-        `${Math.abs(card.change)}% ${up ? 'higher' : 'lower'} than the same period last month`);
       $('.bcard__count', body).textContent = `${card.count} ${t('transaksi', 'transactions')}`;
       countUp($('.bcard__total', body), card.total);
     });
@@ -351,11 +422,11 @@
       drag.live = true;
       stack.setPointerCapture(e.pointerId);
     }
-    let p = drag.from - dx / width();
+    let p = drag.from - dx / onScreen();
     if (p < 0) p *= .3;
     if (p > CARDS.length - 1) p = CARDS.length - 1 + (p - CARDS.length + 1) * .3;
     const dt = (e.timeStamp - drag.lastT) / 1000;
-    if (dt > 0) drag.v = -(e.clientX - drag.lastX) / width() / dt;
+    if (dt > 0) drag.v = -(e.clientX - drag.lastX) / onScreen() / dt;
     drag.lastX = e.clientX; drag.lastT = e.timeStamp;
     pos = p;
     place();
@@ -379,36 +450,57 @@
   chips.forEach((c, i) => c.addEventListener('click', () => go(i)));
   $('.bcard__total', stack).dataset.v = CARDS[0].total;
   place();
+  let touched = false;
+  for (const type of ['pointerdown', 'keydown']) stack.parentElement.addEventListener(type, () => { touched = true; });
+  setTimeout(() => {
+    if (touched) return;
+    const start = performance.now();
+    const step = now => {
+      if (touched) return;
+      const p = Math.min(1, (now - start) / 900);
+      pos = .2 * Math.sin(Math.PI * p);
+      place();
+      if (p < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }, 1100);
 
   /* ------------------------------------------------------------ budget */
   const budget = $('[data-budget]');
-  const limit = $('#limit'), day = $('#day');
+  const limit = $('#limit'), comb = $('.comb'), strokes = $$('i', comb);
   const SPENT = 521000;
+  let day = 15;
   function plan() {
-    const max = +limit.value, d = +day.value, left = max - SPENT, days = 31 - d + 1;
+    const max = +limit.value, left = max - SPENT, days = 31 - day + 1;
     const state = left < 0 ? 'over' : SPENT / max >= .8 ? 'nearly' : 'normal';
     budget.dataset.state = state;
-    budget.style.setProperty('--r', Math.min(1, SPENT / max));
+    const perDay = Math.max(0, Math.floor(Math.floor(left / days) / 1000) * 1000);
+    $('[data-b="big"]').textContent = rupiah(state === 'over' ? -left : perDay);
+    $('[data-b="unit"]').textContent = state === 'over' ? t('lewat dari batas', 'over the limit') : t('per hari', 'per day');
     $('[data-b="of"]').textContent = `${t('dari', 'of')} ${rupiah(max)}`;
     $('[data-b="limit"]').textContent = rupiah(max);
-    $('[data-b="day"]').textContent = t(`${d} Des`, `${d} Dec`);
-    day.setAttribute('aria-valuetext', t(`${d} Desember`, `${d} December`));
     limit.setAttribute('aria-valuetext', rupiah(max));
-    const perDay = Math.floor(Math.floor(left / days) / 1000) * 1000;
-    let line;
-    if (state === 'over') line = t(`Lewat ${rupiah(-left)}`, `Over by ${rupiah(-left)}`);
-    else {
-      line = [
-        ...(state === 'nearly' ? [t('Hampir habis', 'Almost used up'), t(`sisa ${rupiah(left)}`, `${rupiah(left)} left`)]
-          : [t(`Sisa ${rupiah(left)}`, `${rupiah(left)} left`)]),
-        t(`${days} hari lagi`, `${days} ${days === 1 ? 'day' : 'days'} to go`),
-        ...(perDay > 0 ? [t(`± ${rupiah(perDay)}/hari`, `± ${rupiah(perDay)}/day`)] : []),
-      ].join(' · ');
-    }
-    $('[data-b="line"]').textContent = line;
+    $('[data-b="day"]').textContent = t(`Hari ini ${day} Des`, `Today ${day} Dec`);
+    comb.setAttribute('aria-valuenow', day);
+    comb.setAttribute('aria-valuetext', t(`${day} Desember`, `${day} December`));
+    strokes.forEach((s, i) => { s.className = i + 1 < day ? 'past' : i + 1 === day ? 'today' : ''; });
+    $('[data-b="line"]').textContent = state === 'over' ? t(`Lewat ${rupiah(-left)} · ${days} hari lagi`, `Over by ${rupiah(-left)} · ${days} days to go`) : [
+      ...(state === 'nearly' ? [t('Hampir habis', 'Almost used up')] : []),
+      t(`Sisa ${rupiah(left)}`, `${rupiah(left)} left`),
+      t(`${days} hari lagi`, `${days} ${days === 1 ? 'day' : 'days'} to go`),
+    ].join(' · ');
   }
+  const setDay = d => { day = Math.max(1, Math.min(31, d)); plan(); };
+  const at = e => { const r = comb.getBoundingClientRect(); setDay(Math.floor((e.clientX - r.left) / r.width * 31) + 1); };
+  comb.addEventListener('pointerdown', e => { if (e.button) return; comb.setPointerCapture(e.pointerId); at(e); });
+  comb.addEventListener('pointermove', e => { if (comb.hasPointerCapture(e.pointerId)) at(e); });
+  comb.addEventListener('keydown', e => {
+    const to = { ArrowRight: day + 1, ArrowUp: day + 1, ArrowLeft: day - 1, ArrowDown: day - 1, PageUp: day + 7, PageDown: day - 7, Home: 1, End: 31 }[e.key];
+    if (to == null) return;
+    e.preventDefault();
+    setDay(to);
+  });
   limit.addEventListener('input', plan);
-  day.addEventListener('input', plan);
   plan();
 
   /* ------------------------------------------------------------ recurring bill */
@@ -416,6 +508,7 @@
   const answer = yes => {
     const msg = yes ? t('Internet Contoh akan diingatkan', "You'll be reminded about Sample Internet")
       : t('Internet Contoh tidak disarankan lagi', "Sample Internet won't be suggested again");
+    $('.bell').classList.toggle('on', yes);
     $('[data-bill-ask]', bill).hidden = true;
     const done = $('[data-bill-done]', bill);
     done.hidden = false;
@@ -427,6 +520,7 @@
   $('[data-bill-yes]').addEventListener('click', () => answer(true));
   $('[data-bill-no]').addEventListener('click', () => answer(false));
   $('[data-bill-undo]').addEventListener('click', () => {
+    $('.bell').classList.remove('on');
     $('[data-bill-ask]', bill).hidden = false;
     $('[data-bill-done]', bill).hidden = true;
     $('[data-bill-status]', bill).textContent = '';
@@ -435,24 +529,44 @@
 
   /* ------------------------------------------------------------ where data goes */
   const items = $$('[data-item]');
+  let flying = null;
   function pick(btn, animate) {
     for (const b of items) b.setAttribute('aria-pressed', String(b === btn));
     for (const d of $$('[data-detail]')) d.classList.toggle('is-open', d.dataset.detail === btn.dataset.item);
     if (!animate) return;
-    btn.classList.remove('arrive'); void btn.offsetWidth;
-    if (btn.dataset.where === 'phone') { btn.classList.add('arrive'); return; }
-    // a copy leaves the phone box and lands on the saved item
-    const from = $('.flow__phone').getBoundingClientRect(), to = btn.getBoundingClientRect();
-    const ghost = el('span', 'fly', btn.textContent);
+    flying?.remove();
+    const from = btn.getBoundingClientRect(), line = $('.border').getBoundingClientRect();
+    const slot = $(`[data-slot="${btn.dataset.item}"]`);
+    const ghost = flying = el('span', 'fly', btn.textContent);
     ghost.setAttribute('aria-hidden', 'true');
-    ghost.style.left = to.left + 'px';
-    ghost.style.top = to.top + 'px';
+    ghost.style.left = from.left + 'px';
+    ghost.style.top = from.top + 'px';
     document.body.append(ghost);
-    ghost.animate([
-      { transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px)` },
-      { transform: 'none' },
-    ], { duration: 600, easing: OUT }).onfinish = () => { ghost.remove(); btn.classList.add('arrive'); };
+    const g = ghost.getBoundingClientRect();
+    const across = line.left >= from.right - 1;   // side by side, or stacked on a phone
+    if (slot) {
+      const s = slot.getBoundingClientRect();
+      ghost.animate([{ transform: 'none' }, { transform: `translate(${s.left + s.width / 2 - g.width / 2 - g.left}px, ${s.top + s.height / 2 - g.top}px)` }],
+        { duration: 800, easing: OUT, fill: 'forwards' }).onfinish = () => {
+        ghost.remove();
+        slot.classList.remove('hit'); void slot.offsetWidth; slot.classList.add('full', 'hit');
+      };
+      return;
+    }
+    // it reaches the line, is stopped, and comes back
+    const wall = across ? `translate(${line.left + line.width / 2 - g.width - g.left}px, 0)` : `translate(0, ${line.top + line.height / 2 - g.height - g.top}px)`;
+    ghost.animate([{ transform: 'none' }, { transform: wall, offset: .45 }, { transform: wall, offset: .6 }, { transform: 'none' }],
+      { duration: 1200, easing: 'ease-in-out' }).onfinish = () => ghost.remove();
   }
   for (const b of items) b.addEventListener('click', () => pick(b, true));
   pick(items[0], false);
+
+  /* ------------------------------------------------------------ the closing strokes */
+  let taps = 0;
+  $('[data-tap]').addEventListener('click', () => {
+    taps = Math.min(5, Math.max(taps, count) + 1);
+    $$('.tm.big .stroke').forEach((s, i) => s.classList.toggle('on', i < taps));
+    $('[data-close-text]').textContent = taps < 5 ? t(`${taps} dari 5 garis. Begitu cara Tally menghitung.`, `${taps} of 5 strokes. That is how Tally counts.`)
+      : t('Lima garis, satu ikat. Di aplikasi, tiap garis adalah satu pengeluaran sungguhan.', 'Five strokes make a bundle. In the app, each one is a real record.');
+  });
 })();
