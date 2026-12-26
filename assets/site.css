@@ -137,7 +137,7 @@ html:not(.js) .swipe-hint { display: none; }
 /* ---------- reading an email ---------- */
 .reader, .quick, .plan { display: grid; gap: 24px; align-items: start; }
 .reader { grid-template-columns: 260px minmax(0, 1fr) minmax(0, 340px); align-items: stretch; }
-@media (min-width: 1101px) { .reader { min-height: clamp(480px, 62vh, 680px); } .inbox { grid-auto-rows: 1fr; align-content: stretch !important; } .inbox li { display: grid; } .inbox button { align-content: center; } .mailbox { display: flex; flex-direction: column; } .mailbox .mail.is-open { flex: 1; } .mail__body { font-size: 15px; } }
+@media (min-width: 1101px) { .reader { min-height: clamp(480px, 62vh, 680px); }  .mailbox { display: flex; flex-direction: column; } .mailbox .mail.is-open { flex: 1; } .mail__body { font-size: 15px; } }
 .inbox, .ledger__list, .examples, .flow__box ul, .foot-links, .close__limits ul { list-style: none; margin: 0; padding: 0; }
 .inbox { display: grid; gap: 8px; }
 .inbox button { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; width: 100%; text-align: left; padding: 10px 14px; min-height: 60px; border-radius: 16px; border: 2px solid transparent; background: var(--card); color: #f2f3ef; font: inherit; cursor: pointer; }
@@ -430,11 +430,10 @@ footer.closing .close__limits > h3 { font: 700 22px/1.3 var(--font-display); }
 @media (max-width: 379px) { .line__act .examples .btn { white-space: normal; max-width: 100%; } }
 /* one desktop screen each, to the pixel */
 @media (min-width: 1100px) {
-  body.home main > section.section, body.home footer.closing { height: 100svh; padding-block: calc(var(--nav) + 8px) 72px; }
+  body.home main > section.section, body.home footer.closing { height: auto; min-height: 100svh; padding-block: calc(var(--nav) + 8px) 72px; }
   #baca .section-head, #data .section-head, #catat .section-head { margin-bottom: 16px; }
-  #baca .reader { min-height: 0; height: min(56vh, 620px); }
-  #baca .mail { overflow: auto; min-height: 0; }
-  #data .flow { min-height: 0; height: min(46vh, 520px); }
+  #baca .reader { min-height: min(56vh, 620px); }
+    #data .flow { min-height: min(46vh, 520px); }
   #data .promises { margin-top: 12px; }
   #data .promises p { margin: 0; }
   footer.closing .legal { margin-top: 4px; }
@@ -467,4 +466,29 @@ footer.closing .close__limits > h3 { font: 700 22px/1.3 var(--font-display); }
   .store ul { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, 56px); column-gap: 8px; }
   .border { min-height: 140px; }
   #data .device { padding-block: 16px; }
+}
+/* after reading on a phone, keep the lines Tally used and the label above each */
+@media (max-width: 639px) {
+  .mail.is-read .mail__body { max-height: none; }
+  .mail.is-read .ln:not(:has(mark), :has(+ .ln mark)) { display: none; }
+}
+/* the giant line shows focus on its own underline, so no box cuts the label above */
+.line input:focus-visible { outline: none; border-bottom: 4px solid #456000; }
+.line:focus-within { border-bottom-color: #456000; }
+.tm.big.big--tall { display: none; }
+@media (max-width: 639px) {
+  .tm.big.big--wide { display: none; }
+  .tm.big.big--tall { display: block; height: auto; aspect-ratio: 4 / 3; }
+  .close { gap: 8px; }
+}
+/* download page: a code to scan from a laptop */
+.qr { display: none; }
+@media (min-width: 640px) {
+  .qr { display: block; width: 240px; margin-top: 32px; }
+  .qr svg { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .qr p { margin: 12px 0 0; font-weight: 700; text-align: center; }
+}
+@media (min-width: 900px) {
+  body.dl .hero > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+  body.dl .qr { width: 300px; margin: 0; }
 }

@@ -168,16 +168,17 @@
       const spoof = result.reason === 'pengirim tidak terverifikasi';
       verdict.append(
         el('strong', '', t('Ditolak, tidak dicatat.', 'Refused, nothing recorded.')),
-        el('span', '', (spoof
-          ? t(`Pengirimnya tidak bisa dibuktikan. Alamatnya mirip bank, tetapi tanda tangan emailnya milik ${dom}. `,
-            `The sender could not be verified. The address looks like the bank’s, but the email is signed by ${dom}. `)
-          : '') + t(`Jawaban pembaca: “${result.reason}”.`, `The reader answered: “${result.reason}”.`)));
+        el('span', '', spoof
+          ? t(`Pengirimnya tidak bisa dibuktikan. Alamatnya mirip bank, tetapi tanda tangan emailnya milik ${dom}.`,
+            `The sender could not be verified. The address looks like the bank’s, but the email is signed by ${dom}.`)
+          : t('Email ini tidak bisa dibaca dengan pasti.', 'This email could not be read with confidence.')));
       open.append(el('span', 'stamp', t('Ditolak', 'Refused')));
       nearest(verdict);
       verdict.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 320 });
       return;
     }
     read.add(key);
+    open.classList.add('is-read');
     readBtn.disabled = true;
     readBtn.textContent = t('Sudah tercatat', 'Already recorded');
     const marks = usedWords(open, result).map((w, i) => highlight(open, w, i * .12)).filter(Boolean);
@@ -565,7 +566,7 @@
   let taps = 0;
   $('[data-tap]').addEventListener('click', () => {
     taps = Math.min(5, Math.max(taps, count) + 1);
-    $$('.tm.big .stroke').forEach((s, i) => s.classList.toggle('on', i < taps));
+    for (const mark of $$('.tm.big')) $$('.stroke', mark).forEach((s, i) => s.classList.toggle('on', i < taps));
     $('[data-close-text]').textContent = taps < 5 ? t(`${taps} dari 5 garis. Begitu cara Tally menghitung.`, `${taps} of 5 strokes. That is how Tally counts.`)
       : t('Lima garis, satu ikat. Di aplikasi, tiap garis adalah satu pengeluaran sungguhan.', 'Five strokes make a bundle. In the app, each one is a real record.');
   });
