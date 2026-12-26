@@ -1,11 +1,13 @@
 {
-  "build": 22,
-  "versi": "1.11.0",
+  "build": 23,
+  "versi": "1.11.1",
   "catatan": [
-    "Tally sekarang bisa berbahasa Inggris. Pilih di Pengaturan, bagian Bahasa."
+    "Nominal seperti \"2 juta 500 ribu\" di catat cepat dan suara sekarang terbaca utuh.",
+    "Tally bisa berbahasa Inggris. Pilih di Pengaturan, bagian Bahasa."
   ],
   "catatan_en": [
-    "Tally now speaks English. Choose your language in Settings."
+    "Amounts such as \"2 million 500 thousand\" in quick and voice entry are now read in full.",
+    "Small fixes in English mode."
   ],
   "halaman": "https://jiiooo.github.io/tally-site/unduh.html"
 }
