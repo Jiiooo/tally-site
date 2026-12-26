@@ -1,9 +1,11 @@
 {
-  "build": 21,
-  "versi": "1.10.0",
+  "build": 22,
+  "versi": "1.11.0",
   "catatan": [
-    "Panduan bergambar untuk pengguna baru.",
-    "Kabar di aplikasi bila ada versi baru."
+    "Tally sekarang bisa berbahasa Inggris. Pilih di Pengaturan, bagian Bahasa."
+  ],
+  "catatan_en": [
+    "Tally now speaks English. Choose your language in Settings."
   ],
   "halaman": "https://jiiooo.github.io/tally-site/unduh.html"
 }
