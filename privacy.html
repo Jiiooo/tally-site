@@ -21,13 +21,13 @@
 </header>
 <main id="isi" tabindex="-1"><div class="wrap prose">
 <h1>Kebijakan privasi Tally</h1>
-<p class="meta">Berlaku sejak 26 Desember 2026 · <a href="#english">English summary</a></p>
+<p class="meta">Berlaku sejak 28 Desember 2026 · <a href="#english">English summary</a></p>
 <p>Tally adalah aplikasi Android pribadi yang mencatat pengeluaran dari email notifikasi bank di Gmail. Halaman ini menjelaskan data apa yang dipakai dan ke mana perginya.</p>
 
 <h2>Data Google yang diakses</h2>
 <ul>
 <li><strong>Profil dasar:</strong> nama dan alamat email akun Google, untuk masuk ke aplikasi.</li>
-<li><strong>Gmail, hanya baca</strong> (<code>gmail.readonly</code>): Tally mencari email dari alamat pengirim bank yang didukung (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital) dan membacanya. Email dari pengirim lain tidak dicari.</li>
+<li><strong>Gmail, hanya baca</strong> (<code>gmail.readonly</code>): Tally mencari email dari alamat pengirim bank yang didukung (Livin’ by Mandiri, wondr by BNI, BRImo, myBCA dan kartu kredit BCA, blu by BCA Digital, Bank Jago, SeaBank) dan membacanya. Email dari pengirim lain tidak dicari.</li>
 <li>Email dibaca dan diurai <strong>di perangkat kamu</strong>. Token akses Gmail hanya ada di memori perangkat; tidak dikirim atau disimpan di server kami. Tally tidak bisa mengirim, mengubah, atau menghapus email.</li>
 <li><strong>Kapan email dibaca:</strong> saat kamu membuka Tally atau mengetuk Sinkronkan. Bila kamu menyalakan “Sinkron otomatis” (bawaannya mati), Tally juga membacanya kira-kira tiap jam <strong>saat aplikasi ditutup</strong>, dengan cara yang sama. Mematikan sakelarnya atau keluar dari akun menghentikannya.</li>
 </ul>
@@ -86,7 +86,7 @@
 <hr>
 <section id="english" lang="en">
 <h2>English summary</h2>
-<p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, blu by BCA Digital), and parses them on your device. Your Gmail access token stays in device memory. Email is read when you open the app or tap sync. If you turn on automatic sync (off by default), it is also read about once an hour while the app is closed; turning it off or signing out stops it.</p>
+<p>Tally is a personal Android app that logs spending from bank notification emails in Gmail. It requests your basic Google profile (name, email) and read-only Gmail access (<code>gmail.readonly</code>). It only searches for emails from supported bank sender addresses (Livin’ by Mandiri, wondr by BNI, BRImo, myBCA and BCA credit cards, blu by BCA Digital, Bank Jago, SeaBank), and parses them on your device. Your Gmail access token stays in device memory. Email is read when you open the app or tap sync. If you turn on automatic sync (off by default), it is also read about once an hour while the app is closed; turning it off or signing out stops it.</p>
 <p>Only parsed results are stored in Supabase: amount, fee, merchant or recipient, time, bank or e-wallet, category, notes, reference number, your monthly budget limits, your recurring bills (name, merchant name, amount, day and the date you last marked them paid) and the Gmail message ID (to prevent duplicates). Bill suggestions are worked out on your device and stored only after you answer them; declined or deleted suggestions are remembered so they are not offered again. Full email content is not stored. For emails that cannot be parsed, only the sender, subject and received time are kept. Connections use HTTPS, and Row Level Security means each user can only access their own data.</p>
 <p>Receipt photos are read on your device and are not uploaded; temporary copies are deleted. For voice entry, Tally asks your phone’s speech recogniser to work offline and does not record, keep or send audio itself. Notifications are created on your device and can include upcoming bills. The Google ML Kit library used to read receipts may send technical usage data to Google, but not the photo or its text. At most once a day, and when you ask for it, the app reads a small file on this website (hosted by GitHub) to see the latest version number; no account or transaction data is sent.</p>
 <p>Data is not sold, shared, used for advertising, or used to train AI. Tally’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>

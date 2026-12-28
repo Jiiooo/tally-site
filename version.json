@@ -1,13 +1,13 @@
 {
-  "build": 23,
-  "versi": "1.11.1",
+  "build": 24,
+  "versi": "1.12.0",
   "catatan": [
-    "Nominal seperti \"2 juta 500 ribu\" di catat cepat dan suara sekarang terbaca utuh.",
-    "Tally bisa berbahasa Inggris. Pilih di Pengaturan, bagian Bahasa."
+    "Sekarang bisa membaca email BRI, BCA, Bank Jago, dan SeaBank.",
+    "Untuk myBCA, nyalakan dulu notifikasi email di aplikasi myBCA."
   ],
   "catatan_en": [
-    "Amounts such as \"2 million 500 thousand\" in quick and voice entry are now read in full.",
-    "Small fixes in English mode."
+    "Now reads emails from BRI, BCA, Bank Jago and SeaBank.",
+    "For myBCA, first turn on email notifications in the myBCA app."
   ],
   "halaman": "https://jiiooo.github.io/tally-site/unduh.html"
 }
