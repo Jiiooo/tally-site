@@ -1,13 +1,13 @@
 {
-  "build": 24,
-  "versi": "1.12.0",
+  "build": 25,
+  "versi": "1.13.0",
   "catatan": [
-    "Sekarang bisa membaca email BRI, BCA, Bank Jago, dan SeaBank.",
-    "Untuk myBCA, nyalakan dulu notifikasi email di aplikasi myBCA."
+    "Sembilan bank lagi bisa dipilih saat mencatat sendiri, seperti CIMB Niaga, Jenius, dan BSI.",
+    "Pilihan sumber dana sekarang dikelompokkan."
   ],
   "catatan_en": [
-    "Now reads emails from BRI, BCA, Bank Jago and SeaBank.",
-    "For myBCA, first turn on email notifications in the myBCA app."
+    "Nine more banks to pick when you add a transaction yourself, such as CIMB Niaga, Jenius and BSI.",
+    "The list of sources is now grouped."
   ],
   "halaman": "https://jiiooo.github.io/tally-site/unduh.html"
 }
